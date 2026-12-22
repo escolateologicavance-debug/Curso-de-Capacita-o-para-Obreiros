@@ -1,588 +1,581 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AVANCE — Capacitação para Obreiros</title>
-<meta name="theme-color" content="#07285c" />
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="logo-192.png" />
-<style>
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-body {
-background-color: #ffffff;
-color: #132238;
-font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-line-height: 1.5;
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-}
-header.topo {
-background: linear-gradient(135deg, #06214c 0%, #0d3d7d 100%);
-color: #ffffff;
-padding: 24px 18px 28px;
-border-bottom: 4px solid #d49b1a;
-}
-.topo-interno {
-max-width: 860px;
-margin: 0 auto;
-}
-.topo-marca {
-display: flex;
-align-items: center;
-gap: 12px;
-margin-bottom: 14px;
-}
-.topo-marca img {
-width: 48px;
-height: 48px;
-border-radius: 10px;
-object-fit: cover;
-border: 2px solid #f0be3c;
-background-color: #ffffff;
-}
-.topo-selo {
-font-size: 12px;
-font-weight: 700;
-letter-spacing: 0.8px;
-text-transform: uppercase;
-color: #ffd35a;
-}
-h1 {
-font-size: 24px;
-line-height: 1.25;
-margin-bottom: 10px;
-font-weight: 800;
-}
-.boas-vindas {
-font-size: 15px;
-color: #e8effa;
-margin-bottom: 14px;
-}
-.aviso-carga {
-background-color: #ffffff;
-color: #132238;
-border-left: 5px solid #d49b1a;
-border-radius: 6px;
-padding: 12px 14px;
-font-size: 14px;
-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-}
-.aviso-carga strong {
-color: #07285c;
-}
-main {
-flex: 1;
-max-width: 860px;
-width: 100%;
-margin: 0 auto;
-padding: 22px 16px 36px;
-}
-.titulo-secao {
-font-size: 16px;
-font-weight: 800;
-color: #07285c;
-text-transform: uppercase;
-letter-spacing: 0.5px;
-margin-bottom: 14px;
-padding-bottom: 6px;
-border-bottom: 2px solid #e2e8f0;
-}
-.grade-topicos {
-display: grid;
-grid-template-columns: 1fr;
-gap: 14px;
-}
-@media (min-width: 640px) {
-.grade-topicos {
-grid-template-columns: 1fr 1fr;
-}
-}
-.card-topico {
-background-color: #ffffff;
-border: 1px solid #cbd5e1;
-border-top: 4px solid #0d3d7d;
-border-radius: 8px;
-padding: 16px;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-gap: 12px;
-box-shadow: 0 2px 8px rgba(7, 40, 92, 0.05);
-}
-.card-meta {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 8px;
-margin-bottom: 8px;
-}
-.badge-aula {
-font-size: 12px;
-font-weight: 800;
-color: #07285c;
-background-color: #eaf1fb;
-padding: 3px 9px;
-border-radius: 4px;
-}
-.badge-horas {
-font-size: 12px;
-font-weight: 700;
-color: #7c5600;
-background-color: #fff4d2;
-border: 1px solid #ecc662;
-padding: 3px 9px;
-border-radius: 999px;
-}
-.link-topico {
-display: block;
-font-size: 17px;
-font-weight: 800;
-color: #07285c;
-text-decoration: none;
-line-height: 1.35;
-margin-bottom: 8px;
-}
-.link-topico:hover,
-.link-topico:focus {
-text-decoration: underline;
-color: #0d3d7d;
-}
-.descricao-topico {
-font-size: 14px;
-color: #334155;
-}
-.rodape-card {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 10px;
-padding-top: 10px;
-border-top: 1px solid #e2e8f0;
-}
-.btn-abrir-aula {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-background-color: #07285c;
-color: #ffffff;
-text-decoration: none;
-font-size: 13px;
-font-weight: 700;
-padding: 8px 14px;
-border-radius: 6px;
-border: none;
-cursor: pointer;
-}
-.btn-abrir-aula:hover {
-background-color: #0d3d7d;
-}
-.arquivo-destino {
-font-size: 12px;
-font-weight: 700;
-color: #64748b;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVANCE — Capacitação para Obreiros</title>
+  <meta name="theme-color" content="#07285c" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo-192.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #ffffff;
+      color: #132238;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.topo {
+      background: linear-gradient(135deg, #06214c 0%, #0d3d7d 100%);
+      color: #ffffff;
+      padding: 24px 18px 28px;
+      border-bottom: 4px solid #d49b1a;
+    }
+    .topo-interno {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .topo-marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .topo-marca img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #f0be3c;
+      background-color: #ffffff;
+    }
+    .topo-selo {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffd35a;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .boas-vindas {
+      font-size: 15px;
+      color: #e8effa;
+      margin-bottom: 14px;
+    }
+    .aviso-carga {
+      background-color: #ffffff;
+      color: #132238;
+      border-left: 5px solid #d49b1a;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+    .aviso-carga strong {
+      color: #07285c;
+    }
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 16px 36px;
+    }
+    .titulo-secao {
+      font-size: 16px;
+      font-weight: 800;
+      color: #07285c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .grade-topicos {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .grade-topicos {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .card-topico {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #0d3d7d;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(7, 40, 92, 0.05);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-aula {
+      font-size: 12px;
+      font-weight: 800;
+      color: #07285c;
+      background-color: #eaf1fb;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+    .badge-horas {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c5600;
+      background-color: #fff4d2;
+      border: 1px solid #ecc662;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .link-topico {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #07285c;
+      text-decoration: none;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .link-topico:hover,
+    .link-topico:focus {
+      text-decoration: underline;
+      color: #0d3d7d;
+    }
+    .descricao-topico {
+      font-size: 14px;
+      color: #334155;
+    }
+    .rodape-card {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .btn-abrir-aula {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #07285c;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-abrir-aula:hover {
+      background-color: #0d3d7d;
+    }
 
-/* Modal de Chamada */
-.modal-fundo {
-display: none;
-position: fixed;
-inset: 0;
-background-color: rgba(6, 22, 46, 0.72);
-z-index: 2000;
-align-items: center;
-justify-content: center;
-padding: 16px;
-}
-.modal-fundo.aberto {
-display: flex;
-}
-.modal-janela {
-background-color: #ffffff;
-color: #132238;
-width: 100%;
-max-width: 460px;
-border-radius: 10px;
-border-top: 5px solid #d49b1a;
-padding: 20px;
-box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
-max-height: 92vh;
-overflow-y: auto;
-}
-.modal-cabecalho {
-display: flex;
-align-items: center;
-justify-content: space-between;
-padding-bottom: 10px;
-margin-bottom: 14px;
-border-bottom: 1px solid #e2e8f0;
-}
-.modal-cabecalho h2 {
-font-size: 18px;
-color: #07285c;
-font-weight: 800;
-}
-.btn-x {
-width: 32px;
-height: 32px;
-border-radius: 6px;
-border: 1px solid #cbd5e1;
-background-color: #f8fafc;
-color: #0f172a;
-font-size: 16px;
-font-weight: 700;
-cursor: pointer;
-}
-.grupo-campo {
-margin-bottom: 14px;
-}
-.grupo-campo label.rotulo {
-display: block;
-font-size: 13px;
-font-weight: 700;
-color: #07285c;
-margin-bottom: 5px;
-}
-.grupo-campo input[type="date"],
-.grupo-campo input[type="text"] {
-width: 100%;
-padding: 10px 12px;
-font-size: 14px;
-border: 1px solid #94a3b8;
-border-radius: 6px;
-background-color: #ffffff;
-color: #132238;
-}
-.grupo-campo input[readonly] {
-background-color: #f1f5f9;
-font-weight: 700;
-color: #07285c;
-}
-.lista-presenca {
-display: flex;
-flex-wrap: wrap;
-gap: 14px;
-margin-top: 4px;
-}
-.item-presenca {
-display: inline-flex;
-align-items: center;
-gap: 6px;
-font-size: 14px;
-font-weight: 600;
-cursor: pointer;
-}
-.botoes-chamada {
-display: flex;
-gap: 10px;
-margin-top: 18px;
-}
-.btn-confirmar {
-flex: 1;
-background-color: #07285c;
-color: #ffffff;
-border: none;
-border-radius: 6px;
-padding: 11px 14px;
-font-size: 14px;
-font-weight: 700;
-cursor: pointer;
-}
-.btn-confirmar:hover {
-background-color: #0d3d7d;
-}
-.btn-cancelar {
-background-color: #ffffff;
-color: #07285c;
-border: 1px solid #07285c;
-border-radius: 6px;
-padding: 11px 14px;
-font-size: 14px;
-font-weight: 700;
-cursor: pointer;
-}
-.aviso-modal {
-margin-top: 12px;
-padding: 9px 12px;
-border-radius: 6px;
-font-size: 13px;
-font-weight: 700;
-display: none;
-}
-.aviso-modal.ok {
-display: block;
-background-color: #dcfce7;
-color: #14532d;
-border: 1px solid #86efac;
-}
-.aviso-modal.erro {
-display: block;
-background-color: #fee2e2;
-color: #7f1d1d;
-border: 1px solid #fca5a5;
-}
+    /* Modal de Chamada */
+    .modal-fundo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(6, 22, 46, 0.72);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-fundo.aberto {
+      display: flex;
+    }
+    .modal-janela {
+      background-color: #ffffff;
+      color: #132238;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 10px;
+      border-top: 5px solid #d49b1a;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .modal-cabecalho h2 {
+      font-size: 18px;
+      color: #07285c;
+      font-weight: 800;
+    }
+    .btn-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grupo-campo {
+      margin-bottom: 14px;
+    }
+    .grupo-campo label.rotulo {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #07285c;
+      margin-bottom: 5px;
+    }
+    .grupo-campo input[type="date"],
+    .grupo-campo input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #132238;
+    }
+    .grupo-campo input[readonly] {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #07285c;
+    }
+    .lista-presenca {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .item-presenca {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .botoes-chamada {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-confirmar {
+      flex: 1;
+      background-color: #07285c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-confirmar:hover {
+      background-color: #0d3d7d;
+    }
+    .btn-cancelar {
+      background-color: #ffffff;
+      color: #07285c;
+      border: 1px solid #07285c;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .aviso-modal {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .aviso-modal.ok {
+      display: block;
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .aviso-modal.erro {
+      display: block;
+      background-color: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
 
-footer.rodape-principal {
-background-color: #07285c;
-color: #ffffff;
-text-align: center;
-padding: 16px;
-font-size: 14px;
-font-weight: 700;
-border-top: 3px solid #d49b1a;
-}
-</style>
+    footer.rodape-principal {
+      background-color: #07285c;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-top: 3px solid #d49b1a;
+    }
+  </style>
 </head>
 <body>
-<header class="topo">
-<div class="topo-interno">
-<div class="topo-marca">
-<img src="logo-192.png" alt="Logo AVANCE" />
-<span class="topo-selo">AVANCE — Ultrapassando Limites!</span>
-</div>
-<h1>Curso de Capacitação para Obreiros</h1>
-<p class="boas-vindas">
-Seja muito bem-vindo ao <strong>Curso de Capacitação para Obreiros</strong>. Este curso foi estruturado para edificar, alinhar e capacitar servos na casa de Deus com reverência, caráter, comunhão e fidelidade às Escrituras.
-</p>
-<div class="aviso-carga">
-<strong>Carga Horária Total: 16 horas</strong> — divididas em <strong>8 tópicos de 2 horas cada</strong>. Os dias de realização das aulas serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
-</div>
-</div>
-</header>
+  <header class="topo">
+    <div class="topo-interno">
+      <div class="topo-marca">
+        <img src="logo-192.png" alt="Logo AVANCE" />
+        <span class="topo-selo">AVANCE — Ultrapassando Limites!</span>
+      </div>
+      <h1>Curso de Capacitação para Obreiros</h1>
+      <p class="boas-vindas">
+        Seja muito bem-vindo ao <strong>Curso de Capacitação para Obreiros</strong>. Este curso foi estruturado para edificar, alinhar e capacitar servos na casa de Deus com reverência, caráter, comunhão e fidelidade às Escrituras.
+      </p>
+      <div class="aviso-carga">
+        <strong>Carga Horária Total: 16 horas</strong> — divididas em <strong>8 tópicos de 2 horas cada</strong>. Os dias de realização das aulas serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
+      </div>
+    </div>
+  </header>
 
-<main>
-<h2 class="titulo-secao">Grade dos 8 Tópicos do Curso</h2>
-<div id="gradeTopicos" class="grade-topicos"></div>
-</main>
+  <main>
+    <h2 class="titulo-secao">Grade dos 8 Tópicos do Curso</h2>
+    <div id="gradeTopicos" class="grade-topicos"></div>
+  </main>
 
-<div id="modalChamada" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
-<div class="modal-janela">
-<div class="modal-cabecalho">
-<h2 id="tituloModal">Chamada de Início de Aula</h2>
-<button type="button" id="fecharModal" class="btn-x" aria-label="Fechar">✕</button>
-</div>
+  <div id="modalChamada" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+    <div class="modal-janela">
+      <div class="modal-cabecalho">
+        <h2 id="tituloModal">Chamada de Início de Aula</h2>
+        <button type="button" id="fecharModal" class="btn-x" aria-label="Fechar">✕</button>
+      </div>
 
-<form id="formChamada">
-<div class="grupo-campo">
-<label class="rotulo" for="inputData">Data</label>
-<input type="date" id="inputData" name="data" required />
-</div>
+      <form id="formChamada">
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputData">Data</label>
+          <input type="date" id="inputData" name="data" required />
+        </div>
 
-<div class="grupo-campo">
-<label class="rotulo" for="inputNome">Nome</label>
-<input type="text" id="inputNome" name="nome" placeholder="Nome completo" required />
-</div>
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputNome">Nome</label>
+          <input type="text" id="inputNome" name="nome" placeholder="Nome completo" required />
+        </div>
 
-<div class="grupo-campo">
-<label class="rotulo" for="inputModulo">Número e Nome do Módulo</label>
-<input type="text" id="inputModulo" name="modulo" readonly />
-</div>
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputModulo">Número e Nome do Módulo</label>
+          <input type="text" id="inputModulo" name="modulo" readonly />
+        </div>
 
-<div class="grupo-campo">
-<span class="rotulo">Presente</span>
-<div class="lista-presenca">
-<label class="item-presenca">
-<input type="radio" name="presenca" value="Sim" required />
-<span>Sim ( )</span>
-</label>
-<label class="item-presenca">
-<input type="radio" name="presenca" value="Não" />
-<span>Não ( )</span>
-</label>
-<label class="item-presenca">
-<input type="radio" name="presenca" value="Justificado" />
-<span>Justificado ( )</span>
-</label>
-</div>
-</div>
+        <div class="grupo-campo">
+          <span class="rotulo">Presente</span>
+          <div class="lista-presenca">
+            <label class="item-presenca">
+              <input type="radio" name="presenca" value="Sim" required />
+              <span>Sim ( )</span>
+            </label>
+            <label class="item-presenca">
+              <input type="radio" name="presenca" value="Não" />
+              <span>Não ( )</span>
+            </label>
+            <label class="item-presenca">
+              <input type="radio" name="presenca" value="Justificado" />
+              <span>Justificado ( )</span>
+            </label>
+          </div>
+        </div>
 
-<div class="botoes-chamada">
-<button type="submit" class="btn-confirmar">Confirmar e Abrir Aula</button>
-<button type="button" id="cancelarModal" class="btn-cancelar">Cancelar</button>
-</div>
+        <div class="botoes-chamada">
+          <button type="submit" class="btn-confirmar">Confirmar e Abrir Aula</button>
+          <button type="button" id="cancelarModal" class="btn-cancelar">Cancelar</button>
+        </div>
 
-<div id="avisoChamada" class="aviso-modal"></div>
-</form>
-</div>
-</div>
+        <div id="avisoChamada" class="aviso-modal"></div>
+      </form>
+    </div>
+  </div>
 
-<footer class="rodape-principal">
-Gilberto Moreira - Itanhangá-MT - Brasil
-</footer>
+  <footer class="rodape-principal">
+    Gilberto Moreira - Itanhangá-MT - Brasil
+  </footer>
 
-<script>
-const modulos = [
-{
-numero: 1,
-arquivo: "1.html",
-titulo: "Chamado, Vocação e o Coração do Obreiro",
-resumo: "Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto."
-},
-{
-numero: 2,
-arquivo: "2.html",
-titulo: "Caráter Cristão, Integridade e Vida Devocional",
-resumo: "Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes."
-},
-{
-numero: 3,
-arquivo: "3.html",
-titulo: "Fidelidade às Escrituras e Manuseio Correto da Palavra",
-resumo: "Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral."
-},
-{
-numero: 4,
-arquivo: "4.html",
-titulo: "Ética Ministerial, Confidencialidade e Limites Saudáveis",
-resumo: "Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão."
-},
-{
-numero: 5,
-arquivo: "5.html",
-titulo: "Maturidade Emocional, Equilíbrio na Rotina e Gestão de Crises",
-resumo: "Equilíbrio nas fases do dia a dia, prevenção à exaustão e apoio em momentos de dor ou conflito."
-},
-{
-numero: 6,
-arquivo: "6.html",
-titulo: "Submissão, Unidade, Comunhão e Trabalho em Equipe",
-resumo: "Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios."
-},
-{
-numero: 7,
-arquivo: "7.html",
-titulo: "Acolhimento, Cuidado Pastoral e Serviço Prático",
-resumo: "Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples."
-},
-{
-numero: 8,
-arquivo: "8.html",
-titulo: "Visão de Avanço, Perseverança e Frutificação",
-resumo: "Crescimento em maturidade e constância, superação de provas e formação de novos servos."
-}
- ];
+  <script>
+    const modulos = [
+      {
+        numero: 1,
+        arquivo: "1.html",
+        titulo: "Chamado, Vocação e o Coração do Obreiro",
+        resumo: "Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto."
+      },
+      {
+        numero: 2,
+        arquivo: "2.html",
+        titulo: "Caráter Cristão, Integridade e Vida Devocional",
+        resumo: "Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes."
+      },
+      {
+        numero: 3,
+        arquivo: "3.html",
+        titulo: "Fidelidade às Escrituras e Manuseio Correto da Palavra",
+        resumo: "Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral."
+      },
+      {
+        numero: 4,
+        arquivo: "4.html",
+        titulo: "Ética Ministerial, Confidencialidade e Limites Saudáveis",
+        resumo: "Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão."
+      },
+      {
+        numero: 5,
+        arquivo: "5.html",
+        titulo: "Maturidade Emocional, Equilíbrio na Rotina e Gestão de Crises",
+        resumo: "Equilíbrio nas fases do dia a dia, prevenção à exaustão e apoio em momentos de dor ou conflito."
+      },
+      {
+        numero: 6,
+        arquivo: "6.html",
+        titulo: "Submissão, Unidade, Comunhão e Trabalho em Equipe",
+        resumo: "Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios."
+      },
+      {
+        numero: 7,
+        arquivo: "7.html",
+        titulo: "Acolhimento, Cuidado Pastoral e Serviço Prático",
+        resumo: "Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples."
+      },
+      {
+        numero: 8,
+        arquivo: "8.html",
+        titulo: "Visão de Avanço, Perseverança e Frutificação",
+        resumo: "Crescimento em maturidade e constância, superação de provas e formação de novos servos."
+      }
+    ];
 
-const gradeEl = document.getElementById("gradeTopicos");
-const modalEl = document.getElementById("modalChamada");
-const fecharModalBtn = document.getElementById("fecharModal");
-const cancelarModalBtn = document.getElementById("cancelarModal");
-const formChamada = document.getElementById("formChamada");
-const inputData = document.getElementById("inputData");
-const inputNome = document.getElementById("inputNome");
-const inputModulo = document.getElementById("inputModulo");
-const avisoChamada = document.getElementById("avisoChamada");
+    const gradeEl = document.getElementById("gradeTopicos");
+    const modalEl = document.getElementById("modalChamada");
+    const fecharModalBtn = document.getElementById("fecharModal");
+    const cancelarModalBtn = document.getElementById("cancelarModal");
+    const formChamada = document.getElementById("formChamada");
+    const inputData = document.getElementById("inputData");
+    const inputNome = document.getElementById("inputNome");
+    const inputModulo = document.getElementById("inputModulo");
+    const avisoChamada = document.getElementById("avisoChamada");
 
-let moduloAtual = null;
+    let moduloAtual = null;
 
-function montarGrade() {
-modulos.forEach((mod) => {
-const card = document.createElement("article");
-card.className = "card-topico";
+    function montarGrade() {
+      modulos.forEach((mod) => {
+        const card = document.createElement("article");
+        card.className = "card-topico";
 
-card.innerHTML =
-'<div>' +
-'<div class="card-meta">' +
-'<span class="badge-aula">Tópico ' + mod.numero + '</span>' +
-'<span class="badge-horas">2 horas</span>' +
-'</div>' +
-'<a class="link-topico" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">' +
-mod.numero + '. ' + mod.titulo +
-'</a>' +
-'<p class="descricao-topico">' + mod.resumo + '</p>' +
-'</div>' +
-'<div class="rodape-card">' +
-'<a class="btn-abrir-aula" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">Iniciar Aula</a>' +
-'<span class="arquivo-destino">' + mod.arquivo + '</span>' +
-'</div>';
+        card.innerHTML =
+          '<div>' +
+            '<div class="card-meta">' +
+              '<span class="badge-aula">Tópico ' + mod.numero + '</span>' +
+              '<span class="badge-horas">2 horas</span>' +
+            '</div>' +
+            '<a class="link-topico" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">' +
+              mod.numero + '. ' + mod.titulo +
+            '</a>' +
+            '<p class="descricao-topico">' + mod.resumo + '</p>' +
+          '</div>' +
+          '<div class="rodape-card">' +
+            '<a class="btn-abrir-aula" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">Iniciar Aula</a>' +
+          '</div>';
 
-card.querySelectorAll("a[data-indice]").forEach((link) => {
-link.addEventListener("click", (e) => {
-e.preventDefault();
-abrirChamada(mod);
-});
-});
+        card.querySelectorAll("a[data-indice]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            abrirChamada(mod);
+          });
+        });
 
-gradeEl.appendChild(card);
-});
-}
+        gradeEl.appendChild(card);
+      });
+    }
 
-function abrirChamada(mod) {
-moduloAtual = mod;
-inputModulo.value = "Módulo " + mod.numero + " — " + mod.titulo;
+    function abrirChamada(mod) {
+      moduloAtual = mod;
+      inputModulo.value = "Módulo " + mod.numero + " — " + mod.titulo;
 
-const hoje = new Date();
-const yyyy = hoje.getFullYear();
-const mm = String(hoje.getMonth() + 1).padStart(2, "0");
-const dd = String(hoje.getDate()).padStart(2, "0");
-inputData.value = yyyy + "-" + mm + "-" + dd;
+      const hoje = new Date();
+      const yyyy = hoje.getFullYear();
+      const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+      const dd = String(hoje.getDate()).padStart(2, "0");
+      inputData.value = yyyy + "-" + mm + "-" + dd;
 
-const ultimoNome = localStorage.getItem("avance_nome_obreiro");
-inputNome.value = ultimoNome ? ultimoNome : "";
+      const ultimoNome = localStorage.getItem("avance_nome_obreiro");
+      inputNome.value = ultimoNome ? ultimoNome : "";
 
-formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
-r.checked = false;
-});
+      formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
+        r.checked = false;
+      });
 
-avisoChamada.className = "aviso-modal";
-avisoChamada.textContent = "";
+      avisoChamada.className = "aviso-modal";
+      avisoChamada.textContent = "";
 
-modalEl.classList.add("aberto");
-inputNome.focus();
-}
+      modalEl.classList.add("aberto");
+      inputNome.focus();
+    }
 
-function fecharChamada() {
-modalEl.classList.remove("aberto");
-moduloAtual = null;
-}
+    function fecharChamada() {
+      modalEl.classList.remove("aberto");
+      moduloAtual = null;
+    }
 
-formChamada.addEventListener("submit", (e) => {
-e.preventDefault();
-if (!moduloAtual) return;
+    formChamada.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!moduloAtual) return;
 
-const marcada = formChamada.querySelector('input[name="presenca"]:checked');
-const nomeLimpo = inputNome.value.trim();
+      const marcada = formChamada.querySelector('input[name="presenca"]:checked');
+      const nomeLimpo = inputNome.value.trim();
 
-if (!inputData.value || !nomeLimpo || !marcada) {
-avisoChamada.className = "aviso-modal erro";
-avisoChamada.textContent = "Preencha Data, Nome e marque Sim, Não ou Justificado.";
-return;
-}
+      if (!inputData.value || !nomeLimpo || !marcada) {
+        avisoChamada.className = "aviso-modal erro";
+        avisoChamada.textContent = "Preencha Data, Nome e marque Sim, Não ou Justificado.";
+        return;
+      }
 
-const registro = {
-data: inputData.value,
-nome: nomeLimpo,
-modulo: inputModulo.value,
-presenca: marcada.value,
-horaRegistro: new Date().toISOString()
-};
+      const registro = {
+        data: inputData.value,
+        nome: nomeLimpo,
+        modulo: inputModulo.value,
+        presenca: marcada.value,
+        horaRegistro: new Date().toISOString()
+      };
 
-localStorage.setItem("avance_nome_obreiro", nomeLimpo);
+      localStorage.setItem("avance_nome_obreiro", nomeLimpo);
 
-const lista = JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
-lista.push(registro);
-localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
+      const lista = JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
+      lista.push(registro);
+      localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
 
-avisoChamada.className = "aviso-modal ok";
-avisoChamada.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo " + moduloAtual.arquivo + "...";
+      avisoChamada.className = "aviso-modal ok";
+      avisoChamada.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo aula...";
 
-const destino = moduloAtual.arquivo;
-setTimeout(() => {
-window.location.href = destino;
-}, 450);
-});
+      const destino = moduloAtual.arquivo;
+      setTimeout(() => {
+        window.location.href = destino;
+      }, 450);
+    });
 
-fecharModalBtn.addEventListener("click", fecharChamada);
-cancelarModalBtn.addEventListener("click", fecharChamada);
-modalEl.addEventListener("click", (e) => {
-if (e.target === modalEl) fecharChamada();
-});
+    fecharModalBtn.addEventListener("click", fecharChamada);
+    cancelarModalBtn.addEventListener("click", fecharChamada);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) fecharChamada();
+    });
 
-montarGrade();
-</script>
+    montarGrade();
+  </script>
 </body>
 </html>
