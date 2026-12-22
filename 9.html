@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 8 — AVANCE Capacitação para Obreiros</title>
+  <meta name="theme-color" content="#07285c" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo-192.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #ffffff;
+      color: #132238;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header.topo {
+      background: linear-gradient(135deg, #06214c 0%, #0d3d7d 100%);
+      color: #ffffff;
+      padding: 24px 18px 28px;
+      border-bottom: 4px solid #d49b1a;
+    }
+    .topo-interno {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .topo-marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .topo-marca img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #f0be3c;
+      background-color: #ffffff;
+    }
+    .topo-selo {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.22;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .boas-vindas {
+      font-size: 15px;
+      color: #eef4fc;
+      margin-bottom: 16px;
+    }
+    .aviso-carga {
+      background-color: #ffffff;
+      color: #132238;
+      border-left: 5px solid #d49b1a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+    .aviso-carga strong {
+      color: #07285c;
+    }
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .barra-navegacao {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .badge-modulo {
+      display: inline-block;
+      background-color: #eaf1fb;
+      color: #07285c;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .btn-voltar {
+      background-color: #07285c;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-voltar:hover {
+      background-color: #0d3d7d;
+    }
+    .bloco-conteudo {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #0d3d7d;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(7, 40, 92, 0.05);
+    }
+    .bloco-conteudo h2 {
+      font-size: 21px;
+      color: #07285c;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .bloco-conteudo h3 {
+      font-size: 17px;
+      color: #07285c;
+      font-weight: 800;
+      margin-top: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .bloco-conteudo p {
+      font-size: 15px;
+      color: #132238;
+    }
+    .bloco-conteudo ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+    }
+    .box-destaque {
+      background-color: #f8fafc;
+      border-left: 4px solid #d49b1a;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #132238;
+    }
+    .figura-aula {
+      margin: 4px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+    .figura-aula img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+    .card-referencia {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0d3d7d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .card-referencia strong {
+      color: #07285c;
+      font-size: 14px;
+    }
+    .card-referencia .fonte-ref {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c5600;
+    }
+    .card-referencia p {
+      font-size: 14px;
+      color: #334155;
+    }
+
+    /* Painel de Encerramento com os 2 Modais */
+    .bloco-encerramento {
+      background-color: #ffffff;
+      border: 2px solid #d49b1a;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(7, 40, 92, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bloco-encerramento h2 {
+      font-size: 18px;
+      color: #07285c;
+      font-weight: 800;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .btn-aparencia {
+      flex: 1;
+      min-width: 210px;
+      background-color: #07285c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-aparencia:hover {
+      background-color: #0d3d7d;
+    }
+    .btn-avaliacao {
+      flex: 1;
+      min-width: 210px;
+      background-color: #92400e;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-avaliacao:hover {
+      background-color: #78350f;
+    }
+
+    /* Chamada Presencial da Aula */
+    .bloco-chamada {
+      background-color: #ffffff;
+      border: 2px solid #0d3d7d;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(7, 40, 92, 0.05);
+    }
+    .bloco-chamada h2 {
+      font-size: 18px;
+      color: #07285c;
+      font-weight: 800;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .grupo-campo {
+      margin-bottom: 14px;
+    }
+    .grupo-campo label.rotulo,
+    .grupo-campo span.rotulo {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #07285c;
+      margin-bottom: 5px;
+    }
+    .grupo-campo input[type="date"],
+    .grupo-campo input[type="text"],
+    .grupo-campo input[type="tel"],
+    .grupo-campo select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #132238;
+    }
+    .grupo-campo input[readonly] {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #07285c;
+    }
+    .lista-presenca {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .item-presenca {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dica-numero {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+    }
+    .botoes-acao {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-confirmar {
+      flex: 1;
+      min-width: 180px;
+      background-color: #07285c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-confirmar:hover {
+      background-color: #0d3d7d;
+    }
+    .btn-whatsapp {
+      flex: 1;
+      min-width: 180px;
+      background-color: #15803d;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-whatsapp:hover {
+      background-color: #166534;
+    }
+    .btn-cancelar {
+      background-color: #ffffff;
+      color: #07285c;
+      border: 1px solid #07285c;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .aviso-status {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .aviso-status.ok {
+      display: block;
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+    .aviso-status.erro {
+      display: block;
+      background-color: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Modais */
+    .modal-fundo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(6, 22, 46, 0.72);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-fundo.aberto {
+      display: flex;
+    }
+    .modal-janela {
+      background-color: #ffffff;
+      color: #132238;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 10px;
+      border-top: 5px solid #d49b1a;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-janela.modal-amplo {
+      max-width: 680px;
+    }
+    .modal-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .modal-cabecalho h2 {
+      font-size: 18px;
+      color: #07285c;
+      font-weight: 800;
+    }
+    .btn-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lista-registros {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .item-registro {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background-color: #f8fafc;
+    }
+
+    /* Regras de Aparência e Ética */
+    .lista-regras-aparencia {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-regra-aparencia {
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0d3d7d;
+      border-radius: 6px;
+      padding: 10px 12px;
+      background-color: #f8fafc;
+      font-size: 14px;
+    }
+    .item-regra-aparencia strong {
+      color: #07285c;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Avaliação */
+    .cabecalho-avaliacao {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d49b1a;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+    .cabecalho-avaliacao p + p {
+      margin-top: 6px;
+    }
+    .grade-dados-aluno {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .questao-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+    }
+    .questao-topo {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0d3d7d;
+      margin-bottom: 4px;
+    }
+    .questao-enunciado {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #132238;
+      margin-bottom: 8px;
+    }
+    .opcoes-questao {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .opcoes-questao.horizontal {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .opcao-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #132238;
+    }
+    .resultado-avaliacao {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: none;
+    }
+    .resultado-avaliacao.aprovado {
+      display: block;
+      background-color: #f0fdf4;
+      border-color: #86efac;
+      color: #14532d;
+    }
+    .resultado-avaliacao.reprovado {
+      display: block;
+      background-color: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+    .resultado-avaliacao h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .btn-pdf {
+      margin-top: 12px;
+      background-color: #15803d;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pdf:hover {
+      background-color: #166534;
+    }
+
+    footer.rodape-principal {
+      background-color: #07285c;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-top: 3px solid #d49b1a;
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno">
+      <div class="topo-marca">
+        <img src="logo-192.png" alt="Logo AVANCE — Capacitação para Obreiros" />
+        <span class="topo-selo">AVANCE — Ultrapassando Limites!</span>
+      </div>
+      <h1>Curso de Capacitação para Obreiros</h1>
+      <p class="boas-vindas">
+        Seja muito bem-vindo ao <strong>Curso de Capacitação para Obreiros</strong>. Este curso foi estruturado para edificar, alinhar e capacitar servos na casa de Deus com reverência, caráter, comunhão e fidelidade às Escrituras.
+      </p>
+      <div class="aviso-carga">
+        <strong>Carga Horária Total: 16 horas</strong> — divididas em <strong>8 tópicos de 2 horas cada</strong>. Os dias de realização das aulas serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="barra-navegacao">
+      <span class="badge-modulo">Tópico 8 • Carga Horária: 2 horas</span>
+      <a href="1.html" class="btn-voltar">← Voltar para a Grade</a>
+    </div>
+
+    <article class="bloco-conteudo">
+      <h2>8. Crescimento em Maturidade e Constância, Superação de Provas e Formação de Novos Servos</h2>
+      <div class="box-destaque">
+        <strong>Eixo do Tópico:</strong> Constância na caminhada, firmeza nas provas, multiplicação de novos obreiros e cuidado prático com a postura e a apresentação ministerial.
+      </div>
+
+      <figure class="figura-aula">
+        <img src="img-8.png" alt="Crescimento em Maturidade e Constância, Superação de Provas e Formação de Novos Servos" />
+      </figure>
+
+      <h3>1. Crescimento em Maturidade e Constância na Caminhada</h3>
+      <p>
+        Começar bem na obra é importante, mas permanecer firme ao longo dos anos é o que separa o servo autêntico de quem se empolga apenas no início. Crescimento em maturidade significa sair da instabilidade emocional, da impulsividade e da dependência de aplauso para manter constância na oração, na leitura bíblica, na fidelidade à igreja local e na coerência dentro da família e da casa.
+      </p>
+      <p>
+        Constância não é fazer tudo com intensidade num dia e desaparecer por semanas; é manter o passo firme na rotina comum, nos dias sem destaque e nas tarefas repetitivas que sustentam a obra.
+      </p>
+
+      <h3>2. Superação de Provas sem Perder o Rumor do Chamado</h3>
+      <p>
+        Provas, lutas, perdas, decepções e pressões fazem parte do percurso de quem serve a Deus. A prova não serve para destruir o obreiro, mas para expor o que é firme e eliminar o que é superficial ou vaidoso. Quem reage a cada dificuldade murmurando, acusando irmãos ou abandonando o posto perde o aprendizado que a tribulação produz.
+      </p>
+      <ul>
+        <li><strong>Paciência e resistência:</strong> suportar o tempo de Deus sem atalhos desonestos nem desespero.</li>
+        <li><strong>Integridade sob pressão:</strong> não flexibilizar a palavra, a ética ou a fidelidade à igreja quando a circunstância aperta.</li>
+        <li><strong>Foco no alvo:</strong> lembrar que o serviço a Deus não depende de aplauso humano nem de estabilidade material momentânea.</li>
+      </ul>
+
+      <h3>3. Formação de Novos Servos: Multiplicar em Vez de Centralizar</h3>
+      <p>
+        Obreiro maduro não prende conhecimento nem segura espaço por insegurança ou ciúme: ele forma novos servos pelo exemplo diário, pela instrução bíblica clara, pela correção leal e pela paciência de ensinar passo a passo. Formar novos obreiros exige mostrar como se faz, acompanhar de perto e dar oportunidade com responsabilidade, sem jogar novatos despreparados no fogo sem orientação.
+      </p>
+
+      <h3>4. Apresentação Pessoal e Etiqueta Prática no Serviço</h3>
+      <p>
+        A forma como o obreiro se apresenta comunica respeito pela casa de Deus, pela congregação e pela função que exerce. Detalhes simples de etiqueta e alinhamento evitam desleixo visual e constrangimento:
+      </p>
+      <ul>
+        <li><strong>Ajuste da gravata e do cinto:</strong> a ponta da gravata deve terminar na altura da fivela do cinto — nem curta demais a ponto de parecer desleixada, nem comprida a ponto de sobrar ou balançar solta sobre a cintura.</li>
+        <li><strong>Alinhamento e asseio:</strong> camisa abotoada até o colarinho quando usar gravata, paletó ou camisa limpa e bem passada, calçado limpo, postura ereta no púlpito ou na recepção e atenção ao ambiente sem gestos relaxados ou excessos.</li>
+        <li><strong>Sobriedade e discrição:</strong> a roupa e a postura devem servir à reverência do culto e ao cuidado com o próximo, nunca chamar atenção para vaidade pessoal.</li>
+      </ul>
+
+      <h3>5. Fundamentos Bíblicos Contextualizados</h3>
+      <ul>
+        <li><strong>Tiago 1:2–4 e Romanos 5:3–5:</strong> A provação da fé produz perseverança, e a perseverança produz caráter aprovado e esperança firme.</li>
+        <li><strong>2 Timóteo 2:2:</strong> O que foi ouvido e recebido com fidelidade deve ser confiado a homens fiéis que sejam também idôneos para ensinar a outros.</li>
+        <li><strong>1 Pedro 5:10 e 1 Coríntios 15:58:</strong> Deus firma, fortalece e consolida o servo; portanto, é preciso estar firme, inabalável e abundante na obra do Senhor.</li>
+      </ul>
+
+      <h3>6. Autores e Fontes de Referência</h3>
+      <div class="card-referencia">
+        <strong>Charles Haddon Spurgeon</strong>
+        <span class="fonte-ref">Conselhos aos Meus Obreiros (Lectures to My Students)</span>
+        <p>Enfatiza a diligência contínua, a vigilância sobre o próprio coração, o cuidado com a postura e a responsabilidade de formar obreiros sérios, sóbrios e constantes.</p>
+      </div>
+
+      <div class="card-referencia">
+        <strong>John Wesley</strong>
+        <span class="fonte-ref">Cartas Pastorais e Orientações aos Pregadores e Ajudantes</span>
+        <p>Insiste na disciplina diária, na pontualidade, na simplicidade e no alinhamento da conduta e da apresentação, além do treinamento metódico de novos colaboradores na obra.</p>
+      </div>
+
+      <div class="card-referencia">
+        <strong>Watchman Nee</strong>
+        <span class="fonte-ref">A Autoridade Espiritual e Obreiros da Igreja</span>
+        <p>Destaca que a maturidade real passa pelo trato de Deus nas provações e que a verdadeira autoridade espiritual nasce da submissão, da constância e da capacidade de edificar outros servos.</p>
+      </div>
+
+      <div class="box-destaque">
+        <strong>Diretriz de Realização:</strong> Os dias de realização desta aula serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
+      </div>
+    </article>
+
+    <!-- Encerramento com os 2 Modais -->
+    <section class="bloco-encerramento" aria-labelledby="tituloEncerramentoAula8">
+      <h2 id="tituloEncerramentoAula8">Encerramento do Curso — Aparência, Ética e Avaliação Final</h2>
+      <p style="font-size: 14.5px;">
+        Confira as regras práticas de apresentação e ética ministerial e realize a avaliação geral das lições 1 a 8 (média mínima 5,0 para emissão do certificado em PDF).
+      </p>
+      <div class="botoes-acao" style="margin-top: 4px;">
+        <button type="button" id="btnAbrirModalAparencia" class="btn-aparencia">
+          Regras de Aparência e Ética
+        </button>
+        <button type="button" id="btnAbrirModalAvaliacao" class="btn-avaliacao">
+          Avaliação Geral (10 Questões • Certificação)
+        </button>
+      </div>
+    </section>
+
+    <section class="bloco-chamada" aria-labelledby="tituloChamadaAula8">
+      <h2 id="tituloChamadaAula8">Chamada Presencial — Aula 8</h2>
+
+      <form id="formChamadaAula8">
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputDataAula8">Data</label>
+          <input type="date" id="inputDataAula8" name="data" required />
+        </div>
+
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputNomeAula8">Nome</label>
+          <input type="text" id="inputNomeAula8" name="nome" placeholder="Nome completo" required />
+        </div>
+
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputModuloAula8">Número e Nome do Módulo</label>
+          <input type="text" id="inputModuloAula8" name="modulo" value="Módulo 8 — Crescimento em Maturidade e Constância, Superação de Provas e Formação de Novos Servos" readonly />
+        </div>
+
+        <div class="grupo-campo">
+          <span class="rotulo">Presente</span>
+          <div class="lista-presenca">
+            <label class="item-presenca">
+              <input type="radio" name="presencaAula8" value="Sim" required />
+              <span>Sim ( )</span>
+            </label>
+            <label class="item-presenca">
+              <input type="radio" name="presencaAula8" value="Não" />
+              <span>Não ( )</span>
+            </label>
+            <label class="item-presenca">
+              <input type="radio" name="presencaAula8" value="Justificado" />
+              <span>Justificado ( )</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputNumeroPastorAula8">WhatsApp do Pastor</label>
+          <input type="tel" id="inputNumeroPastorAula8" value="66 8433-2781" />
+          <div class="dica-numero">Padrão do Pastor: 66 8433-2781.</div>
+        </div>
+
+        <div class="botoes-acao">
+          <button type="submit" class="btn-confirmar">Registrar e Enviar ao Pastor</button>
+          <button type="button" id="btnAbrirHistoricoAula8" class="btn-whatsapp">
+            Histórico da Aula 8 / Outro Número
+          </button>
+        </div>
+
+        <div id="avisoChamadaAula8" class="aviso-status"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal 1: Regras sobre Cuidados da Aparência e Ética -->
+  <div id="modalAparencia" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModalAparencia">
+    <div class="modal-janela modal-amplo">
+      <div class="modal-cabecalho">
+        <h2 id="tituloModalAparencia">Regras sobre Cuidados da Aparência e Ética</h2>
+        <button type="button" id="fecharModalAparencia" class="btn-x" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="lista-regras-aparencia">
+        <div class="item-regra-aparencia">
+          <strong>1. Gravata e Cinto</strong>
+          A ponta da gravata deve ficar exatamente na altura da fivela do cinto — nem acima nem abaixo da fivela. Gravata curta demais ou comprida demais passa falta de capricho e atenção aos detalhes.
+        </div>
+        <div class="item-regra-aparencia">
+          <strong>2. Penteado</strong>
+          Cabelo limpo, penteado, alinhado e bem cuidado, de acordo com a sobriedade, a ordem e a reverência exigidas no serviço da casa de Deus.
+        </div>
+        <div class="item-regra-aparencia">
+          <strong>3. Odor</strong>
+          Higiene corporal em dia, roupas limpas e sem odores desagradáveis (como suor, tabaco, umidade ou excesso exagerado de perfume que incomode quem está próximo).
+        </div>
+        <div class="item-regra-aparencia">
+          <strong>4. Limpeza dos Sapatos</strong>
+          Calçados sempre limpos, bem conservados e alinhados ao traje, sem barro, poeira acumulada ou aparência de descuido.
+        </div>
+        <div class="item-regra-aparencia">
+          <strong>5. Ética</strong>
+          Discrição no falar, sigilo absoluto sobre confidências recebidas, postura respeitosa, ausência de vaidade ou exibicionismo e coerência de conduta na igreja, na família e na casa.
+        </div>
+      </div>
+
+      <div class="botoes-acao">
+        <button type="button" id="fecharModalAparenciaRodape" class="btn-confirmar">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Avaliação Geral (10 Perguntas • Média 5) -->
+  <div id="modalAvaliacao" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModalAvaliacao">
+    <div class="modal-janela modal-amplo">
+      <div class="modal-cabecalho">
+        <h2 id="tituloModalAvaliacao">Avaliação Geral do Curso — Lições 1 a 8</h2>
+        <button type="button" id="fecharModalAvaliacao" class="btn-x" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="cabecalho-avaliacao">
+        <p>
+          <strong>Cabeçalho Explicativo:</strong> Esta avaliação reúne um apanhado geral do conteúdo estudado da <strong>Lição 1 à Lição 8</strong> do Curso de Capacitação para Obreiros (AVANCE), combinando questões de <strong>Sim ou Não</strong>, <strong>Verdadeiro ou Falso (F/V)</strong> e <strong>Opção Correta</strong>.
+        </p>
+        <p>
+          <strong>Critério de Aprovação:</strong> Cada questão vale 1,0 ponto (total de 10 pontos). A <strong>média mínima para aprovação é 5,0</strong> (pelo menos 5 acertos). Atingindo a média 5,0 ou superior, será exibida a mensagem de <strong>PARABÉNS</strong> e liberada a emissão do <strong>Certificado em PDF</strong>.
+        </p>
+      </div>
+
+      <form id="formAvaliacaoGeral">
+        <div class="grade-dados-aluno">
+          <div class="grupo-campo" style="margin-bottom: 0;">
+            <label class="rotulo" for="avalNome">Nome</label>
+            <input type="text" id="avalNome" placeholder="Nome completo do aluno" required />
+          </div>
+
+          <div class="grupo-campo" style="margin-bottom: 0;">
+            <label class="rotulo" for="avalEncargo">Encargo</label>
+            <input type="text" id="avalEncargo" placeholder="Ex.: Cooperador, Diácono, Presbítero, Obreiro" required />
+          </div>
+
+          <div class="grupo-campo" style="margin-bottom: 0;">
+            <span class="rotulo">Igreja</span>
+            <div class="lista-presenca">
+              <label class="item-presenca">
+                <input type="radio" name="avalTipoIgreja" value="Sede" required />
+                <span>Sede ( )</span>
+              </label>
+              <label class="item-presenca">
+                <input type="radio" name="avalTipoIgreja" value="Setor" />
+                <span>Setor ( )</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grupo-campo" style="margin-bottom: 0;">
+            <label class="rotulo" for="avalNomeSetor">Nome do Setor</label>
+            <input type="text" id="avalNomeSetor" placeholder="Nome do setor (se houver ou 'Sede')" required />
+          </div>
+
+          <div class="grupo-campo" style="margin-bottom: 0;">
+            <label class="rotulo" for="avalNomePastor">Nome do Pastor</label>
+            <input type="text" id="avalNomePastor" placeholder="Nome do pastor local" required />
+          </div>
+
+          <div class="grupo-campo" style="margin-bottom: 0;">
+            <label class="rotulo" for="avalPastorPresidente">Pastor Presidente</label>
+            <input type="text" id="avalPastorPresidente" placeholder="Nome do pastor presidente" required />
+          </div>
+        </div>
+
+        <!-- 1. Sim ou Não -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 1 • Sim ou Não</div>
+          <div class="questao-enunciado">O obreiro deve ser separado para cooperador ou diácono por já viver a postura, o serviço e o chamado na prática, e não para tentar "virar alguém" por causa do encargo?</div>
+          <div class="opcoes-questao horizontal">
+            <label class="opcao-label"><input type="radio" name="q1" value="Sim" required /> Sim</label>
+            <label class="opcao-label"><input type="radio" name="q1" value="Não" /> Não</label>
+          </div>
+        </div>
+
+        <!-- 2. F/V -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 2 • Verdadeiro ou Falso (F/V)</div>
+          <div class="questao-enunciado">A maturidade ministerial exige ausência de melindres, fragilidade excessiva ou birra quando o obreiro recebe orientação ou não está em posição de destaque.</div>
+          <div class="opcoes-questao horizontal">
+            <label class="opcao-label"><input type="radio" name="q2" value="V" required /> Verdadeiro (V)</label>
+            <label class="opcao-label"><input type="radio" name="q2" value="F" /> Falso (F)</label>
+          </div>
+        </div>
+
+        <!-- 3. Opção Correta -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 3 • Opção Correta</div>
+          <div class="questao-enunciado">Qual é o padrão correto de etiqueta na apresentação com gravata e cinto?</div>
+          <div class="opcoes-questao">
+            <label class="opcao-label"><input type="radio" name="q3" value="A" required /> A) A ponta da gravata deve ficar na altura da fivela do cinto, nem acima nem abaixo.</label>
+            <label class="opcao-label"><input type="radio" name="q3" value="B" /> B) A gravata deve ficar bem acima do umbigo para sobrar espaço na cintura.</label>
+            <label class="opcao-label"><input type="radio" name="q3" value="C" /> C) O comprimento da gravata não importa desde que tenha cor chamativa.</label>
+          </div>
+        </div>
+
+        <!-- 4. Sim ou Não -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 4 • Sim ou Não</div>
+          <div class="questao-enunciado">Um obreiro genuíno deve continuar servindo com sinceridade no Reino mesmo quando não está ocupando cargo ou escala visível?</div>
+          <div class="opcoes-questao horizontal">
+            <label class="opcao-label"><input type="radio" name="q4" value="Sim" required /> Sim</label>
+            <label class="opcao-label"><input type="radio" name="q4" value="Não" /> Não</label>
+          </div>
+        </div>
+
+        <!-- 5. F/V -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 5 • Verdadeiro ou Falso (F/V)</div>
+          <div class="questao-enunciado">No presbitério, a estagnação intelectual e o desconhecimento do básico das Escrituras são inofensivos para a igreja local.</div>
+          <div class="opcoes-questao horizontal">
+            <label class="opcao-label"><input type="radio" name="q5" value="V" required /> Verdadeiro (V)</label>
+            <label class="opcao-label"><input type="radio" name="q5" value="F" /> Falso (F)</label>
+          </div>
+        </div>
+
+        <!-- 6. Opção Correta -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 6 • Opção Correta</div>
+          <div class="questao-enunciado">Em Tiago 1:27, qual prática é destacada como parte da religião pura e sem mácula diante de Deus?</div>
+          <div class="opcoes-questao">
+            <label class="opcao-label"><input type="radio" name="q6" value="A" required /> A) Visitar os órfãos e as viúvas nas suas tribulações e guardar-se da corrupção do mundo.</label>
+            <label class="opcao-label"><input type="radio" name="q6" value="B" /> B) Exigir retorno financeiro em troca de toda ajuda prestada.</label>
+            <label class="opcao-label"><input type="radio" name="q6" value="C" /> C) Evitar qualquer contato com quem passa necessidade prática.</label>
+          </div>
+        </div>
+
+        <!-- 7. Sim ou Não -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 7 • Sim ou Não</div>
+          <div class="questao-enunciado">A solidariedade desinteressada — sem buscar retorno material ou monetário — é uma característica de uma igreja genuína?</div>
+          <div class="opcoes-questao horizontal">
+            <label class="opcao-label"><input type="radio" name="q7" value="Sim" required /> Sim</label>
+            <label class="opcao-label"><input type="radio" name="q7" value="Não" /> Não</label>
+          </div>
+        </div>
+
+        <!-- 8. F/V -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 8 • Verdadeiro ou Falso (F/V)</div>
+          <div class="questao-enunciado">O Tribunal de Cristo (Bema) trata da avaliação das obras feitas no serviço e pelas almas, e não de condenar quem já está salvo em Cristo.</div>
+          <div class="opcoes-questao horizontal">
+            <label class="opcao-label"><input type="radio" name="q8" value="V" required /> Verdadeiro (V)</label>
+            <label class="opcao-label"><input type="radio" name="q8" value="F" /> Falso (F)</label>
+          </div>
+        </div>
+
+        <!-- 9. Opção Correta -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 9 • Opção Correta</div>
+          <div class="questao-enunciado">O que caracteriza a vida da igreja no início do livro de Atos dos Apóstolos (Atos 2:42–47)?</div>
+          <div class="opcoes-questao">
+            <label class="opcao-label"><input type="radio" name="q9" value="A" required /> A) Perseverança na doutrina, na comunhão, no partir do pão e nas orações.</label>
+            <label class="opcao-label"><input type="radio" name="q9" value="B" /> B) Isolamento total e recusa em repartir o pão com os irmãos.</label>
+            <label class="opcao-label"><input type="radio" name="q9" value="C" /> C) Disputa constante por títulos e vaidade pessoal.</label>
+          </div>
+        </div>
+
+        <!-- 10. Sim ou Não -->
+        <div class="questao-item">
+          <div class="questao-topo">Questão 10 • Sim ou Não</div>
+          <div class="questao-enunciado">A disciplina, a pontualidade, a constância nas provas e a formação de novos servos fazem parte do crescimento maduro do obreiro?</div>
+          <div class="opcoes-questao horizontal">
+            <label class="opcao-label"><input type="radio" name="q10" value="Sim" required /> Sim</label>
+            <label class="opcao-label"><input type="radio" name="q10" value="Não" /> Não</label>
+          </div>
+        </div>
+
+        <div class="botoes-acao">
+          <button type="submit" class="btn-confirmar">Concluir Avaliação</button>
+          <button type="button" id="fecharModalAvaliacaoRodape" class="btn-cancelar">Fechar</button>
+        </div>
+      </form>
+
+      <div id="resultadoAvaliacao" class="resultado-avaliacao"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Histórico da Aula 8 e Envio para Outro Número -->
+  <div id="modalHistoricoAula8" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModalHist8">
+    <div class="modal-janela">
+      <div class="modal-cabecalho">
+        <h2 id="tituloModalHist8">Histórico — Aula 8</h2>
+        <button type="button" id="fecharModalHist8" class="btn-x" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="grupo-campo">
+        <label class="rotulo" for="selectDestinoHist8">Destinatário do Histórico da Aula 8</label>
+        <select id="selectDestinoHist8">
+          <option value="pastor">Pastor (66 8433-2781)</option>
+          <option value="outro">Outro número (Superintendente / Secretaria / Liderança)</option>
+        </select>
+      </div>
+
+      <div class="grupo-campo" id="wrapOutroNumeroHist8" style="display: none;">
+        <label class="rotulo" for="inputOutroNumeroHist8">Número WhatsApp de Destino</label>
+        <input type="tel" id="inputOutroNumeroHist8" placeholder="Ex.: 66 99999-9999" />
+        <div class="dica-numero">Fica salvo no aparelho para os próximos envios do histórico.</div>
+      </div>
+
+      <div id="listaRegistrosAula8" class="lista-registros"></div>
+
+      <div class="botoes-acao">
+        <button type="button" id="btnEnviarHistoricoAula8" class="btn-whatsapp">
+          Enviar Histórico no WhatsApp
+        </button>
+        <button type="button" id="fecharModalHist8Rodape" class="btn-cancelar">Fechar</button>
+      </div>
+
+      <div id="avisoHistoricoAula8" class="aviso-status"></div>
+    </div>
+  </div>
+
+  <footer class="rodape-principal">
+    Gilberto Moreira - Itanhangá-MT - Brasil
+  </footer>
+
+  <script>
+    const NUMERO_MODULO_AULA = 8;
+    const TITULO_MODULO_AULA = "Módulo 8 — Crescimento em Maturidade e Constância, Superação de Provas e Formação de Novos Servos";
+    const NUMERO_PASTOR_PADRAO = "66 8433-2781";
+
+    // Chamada Presencial
+    const formChamadaAula8 = document.getElementById("formChamadaAula8");
+    const inputDataAula8 = document.getElementById("inputDataAula8");
+    const inputNomeAula8 = document.getElementById("inputNomeAula8");
+    const inputModuloAula8 = document.getElementById("inputModuloAula8");
+    const inputNumeroPastorAula8 = document.getElementById("inputNumeroPastorAula8");
+    const avisoChamadaAula8 = document.getElementById("avisoChamadaAula8");
+
+    // Histórico
+    const btnAbrirHistoricoAula8 = document.getElementById("btnAbrirHistoricoAula8");
+    const modalHistoricoAula8 = document.getElementById("modalHistoricoAula8");
+    const fecharModalHist8 = document.getElementById("fecharModalHist8");
+    const fecharModalHist8Rodape = document.getElementById("fecharModalHist8Rodape");
+    const selectDestinoHist8 = document.getElementById("selectDestinoHist8");
+    const wrapOutroNumeroHist8 = document.getElementById("wrapOutroNumeroHist8");
+    const inputOutroNumeroHist8 = document.getElementById("inputOutroNumeroHist8");
+    const listaRegistrosAula8 = document.getElementById("listaRegistrosAula8");
+    const btnEnviarHistoricoAula8 = document.getElementById("btnEnviarHistoricoAula8");
+    const avisoHistoricoAula8 = document.getElementById("avisoHistoricoAula8");
+
+    // Modal 1: Aparência e Ética
+    const btnAbrirModalAparencia = document.getElementById("btnAbrirModalAparencia");
+    const modalAparencia = document.getElementById("modalAparencia");
+    const fecharModalAparencia = document.getElementById("fecharModalAparencia");
+    const fecharModalAparenciaRodape = document.getElementById("fecharModalAparenciaRodape");
+
+    // Modal 2: Avaliação Geral
+    const btnAbrirModalAvaliacao = document.getElementById("btnAbrirModalAvaliacao");
+    const modalAvaliacao = document.getElementById("modalAvaliacao");
+    const fecharModalAvaliacao = document.getElementById("fecharModalAvaliacao");
+    const fecharModalAvaliacaoRodape = document.getElementById("fecharModalAvaliacaoRodape");
+    const formAvaliacaoGeral = document.getElementById("formAvaliacaoGeral");
+    const resultadoAvaliacao = document.getElementById("resultadoAvaliacao");
+
+    let ultimoDadosAprovacao = null;
+
+    function formatarTelefoneWhatsApp(valor) {
+      let digitos = (valor || "").replace(/\D/g, "");
+      if (!digitos) return "";
+      if (digitos.length <= 11 && !digitos.startsWith("55")) {
+        digitos = "55" + digitos;
+      }
+      return digitos;
+    }
+
+    function formatarDataBR(isoData) {
+      if (!isoData || !isoData.includes("-")) return isoData;
+      const partes = isoData.split("-");
+      return partes[2] + "/" + partes[1] + "/" + partes[0];
+    }
+
+    function obterChamadas() {
+      return JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
+    }
+
+    function obterChamadasAula8() {
+      return obterChamadas().filter(
+        (item) =>
+          Number(item.numeroModulo) === NUMERO_MODULO_AULA ||
+          String(item.modulo || "").startsWith("Módulo 8 ")
+      );
+    }
+
+    function inicializarCamposAula8() {
+      const hoje = new Date();
+      const yyyy = hoje.getFullYear();
+      const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+      const dd = String(hoje.getDate()).padStart(2, "0");
+      inputDataAula8.value = yyyy + "-" + mm + "-" + dd;
+
+      const ultimoNome = localStorage.getItem("avance_nome_obreiro");
+      if (ultimoNome) {
+        inputNomeAula8.value = ultimoNome;
+        const avalNomeEl = document.getElementById("avalNome");
+        if (avalNomeEl && !avalNomeEl.value) avalNomeEl.value = ultimoNome;
+      }
+
+      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
+      inputNumeroPastorAula8.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
+
+      inputModuloAula8.value = TITULO_MODULO_AULA;
+    }
+
+    formChamadaAula8.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const marcada = formChamadaAula8.querySelector('input[name="presencaAula8"]:checked');
+      const nomeLimpo = inputNomeAula8.value.trim();
+      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroPastorAula8.value);
+
+      if (!inputDataAula8.value || !nomeLimpo || !marcada) {
+        avisoChamadaAula8.className = "aviso-status erro";
+        avisoChamadaAula8.textContent = "Preencha Data, Nome e marque Sim, Não ou Justificado.";
+        return;
+      }
+
+      if (!fonePastorLimpo) {
+        avisoChamadaAula8.className = "aviso-status erro";
+        avisoChamadaAula8.textContent = "Informe um número válido para o Pastor.";
+        return;
+      }
+
+      localStorage.setItem("avance_nome_obreiro", nomeLimpo);
+      localStorage.setItem("avance_numero_pastor", inputNumeroPastorAula8.value.trim());
+
+      const registro = {
+        numeroModulo: NUMERO_MODULO_AULA,
+        data: inputDataAula8.value,
+        nome: nomeLimpo,
+        modulo: TITULO_MODULO_AULA,
+        presenca: marcada.value,
+        horaRegistro: new Date().toISOString()
+      };
+
+      const lista = obterChamadas();
+      lista.push(registro);
+      localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
+
+      const textoWhatsApp =
+        "*CHAMADA PRESENCIAL — AULA 8 (AVANCE)*\n" +
+        "*Data:* " + formatarDataBR(registro.data) + "\n" +
+        "*Nome:* " + registro.nome + "\n" +
+        "*Módulo:* " + registro.modulo + "\n" +
+        "*Presente:* " + registro.presenca;
+
+      const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
+
+      avisoChamadaAula8.className = "aviso-status ok";
+      avisoChamadaAula8.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo WhatsApp do Pastor...";
+
+      window.open(urlWa, "_blank", "noopener");
+    });
+
+    function atualizarOutroNumeroHist8() {
+      wrapOutroNumeroHist8.style.display = selectDestinoHist8.value === "outro" ? "block" : "none";
+    }
+
+    function renderizarListaAula8() {
+      const registros = obterChamadasAula8();
+      listaRegistrosAula8.innerHTML = "";
+      avisoHistoricoAula8.className = "aviso-status";
+      avisoHistoricoAula8.textContent = "";
+
+      if (registros.length === 0) {
+        listaRegistrosAula8.innerHTML =
+          '<div class="item-registro">Nenhuma chamada registrada para a Aula 8 até o momento.</div>';
+        return;
+      }
+
+      registros.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "item-registro";
+        div.textContent =
+          (idx + 1) +
+          ". [" +
+          formatarDataBR(item.data) +
+          "] " +
+          item.nome +
+          " — Presente: " +
+          item.presenca;
+        listaRegistrosAula8.appendChild(div);
+      });
+    }
+
+    function abrirHistoricoAula8() {
+      const perfilSalvo = localStorage.getItem("avance_perfil_historico") || "pastor";
+      selectDestinoHist8.value = perfilSalvo;
+
+      const outroSalvo = localStorage.getItem("avance_outro_numero_historico") || "";
+      inputOutroNumeroHist8.value = outroSalvo;
+
+      atualizarOutroNumeroHist8();
+      renderizarListaAula8();
+      modalHistoricoAula8.classList.add("aberto");
+    }
+
+    function fecharHistoricoAula8() {
+      modalHistoricoAula8.classList.remove("aberto");
+    }
+
+    btnEnviarHistoricoAula8.addEventListener("click", () => {
+      const registros = obterChamadasAula8();
+      if (registros.length === 0) {
+        avisoHistoricoAula8.className = "aviso-status erro";
+        avisoHistoricoAula8.textContent = "Não há registros de chamada da Aula 8 para enviar.";
+        return;
+      }
+
+      let destinoDigits = "";
+      localStorage.setItem("avance_perfil_historico", selectDestinoHist8.value);
+
+      if (selectDestinoHist8.value === "pastor") {
+        destinoDigits = formatarTelefoneWhatsApp(NUMERO_PASTOR_PADRAO);
+      } else {
+        localStorage.setItem("avance_outro_numero_historico", inputOutroNumeroHist8.value.trim());
+        destinoDigits = formatarTelefoneWhatsApp(inputOutroNumeroHist8.value);
+        if (!destinoDigits) {
+          avisoHistoricoAula8.className = "aviso-status erro";
+          avisoHistoricoAula8.textContent = "Digite o número de WhatsApp do outro destinatário.";
+          return;
+        }
+      }
+
+      const linhas = registros.map(
+        (r, i) =>
+          (i + 1) +
+          ". *" +
+          r.nome +
+          "* — Data: " +
+          formatarDataBR(r.data) +
+          " — Presente: *" +
+          r.presenca +
+          "*"
+      );
+
+      const mensagem =
+        "*HISTÓRICO DE CHAMADAS — AULA 8 (AVANCE)*\n" +
+        "*Módulo:* " +
+        TITULO_MODULO_AULA +
+        "\n" +
+        "*Total de registros:* " +
+        registros.length +
+        "\n\n" +
+        linhas.join("\n");
+
+      const url = "https://wa.me/" + destinoDigits + "?text=" + encodeURIComponent(mensagem);
+      avisoHistoricoAula8.className = "aviso-status ok";
+      avisoHistoricoAula8.textContent = "Histórico da Aula 8 preparado no WhatsApp.";
+      window.open(url, "_blank", "noopener");
+    });
+
+    btnAbrirHistoricoAula8.addEventListener("click", abrirHistoricoAula8);
+    fecharModalHist8.addEventListener("click", fecharHistoricoAula8);
+    fecharModalHist8Rodape.addEventListener("click", fecharHistoricoAula8);
+    modalHistoricoAula8.addEventListener("click", (e) => {
+      if (e.target === modalHistoricoAula8) fecharHistoricoAula8();
+    });
+    selectDestinoHist8.addEventListener("change", atualizarOutroNumeroHist8);
+
+    // Controle Modal 1: Aparência e Ética
+    function abrirModalAparencia() {
+      modalAparencia.classList.add("aberto");
+    }
+    function fecharModalAparenciaFn() {
+      modalAparencia.classList.remove("aberto");
+    }
+    btnAbrirModalAparencia.addEventListener("click", abrirModalAparencia);
+    fecharModalAparencia.addEventListener("click", fecharModalAparenciaFn);
+    fecharModalAparenciaRodape.addEventListener("click", fecharModalAparenciaFn);
+    modalAparencia.addEventListener("click", (e) => {
+      if (e.target === modalAparencia) fecharModalAparenciaFn();
+    });
+
+    // Controle Modal 2: Avaliação Geral e Gerador de PDF
+    const gabaritoGeral = {
+      q1: "Sim",
+      q2: "V",
+      q3: "A",
+      q4: "Sim",
+      q5: "F",
+      q6: "A",
+      q7: "Sim",
+      q8: "V",
+      q9: "A",
+      q10: "Sim"
+    };
+
+    function abrirModalAvaliacao() {
+      modalAvaliacao.classList.add("aberto");
+    }
+    function fecharModalAvaliacaoFn() {
+      modalAvaliacao.classList.remove("aberto");
+    }
+    btnAbrirModalAvaliacao.addEventListener("click", abrirModalAvaliacao);
+    fecharModalAvaliacao.addEventListener("click", fecharModalAvaliacaoFn);
+    fecharModalAvaliacaoRodape.addEventListener("click", fecharModalAvaliacaoFn);
+    modalAvaliacao.addEventListener("click", (e) => {
+      if (e.target === modalAvaliacao) fecharModalAvaliacaoFn();
+    });
+
+    function escaparPdf(texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\x20-\x7E]/g, " ")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+    }
+
+    function gerarPdfCertificado(dados) {
+      const hoje = new Date();
+      const dataExtenso =
+        String(hoje.getDate()).padStart(2, "0") +
+        "/" +
+        String(hoje.getMonth() + 1).padStart(2, "0") +
+        "/" +
+        hoje.getFullYear();
+
+      const linhasPdf = [
+        "BT",
+        "/F2 22 Tf",
+        "95 735 Td",
+        "(CERTIFICADO DE CONCLUSAO) Tj",
+        "/F1 12 Tf",
+        "0 -26 Td",
+        "(AVANCE - CAPACITACAO PARA OBREIROS (CARGA HORARIA: 16 HORAS)) Tj",
+        "0 -34 Td",
+        "(Certificamos que:) Tj",
+        "/F2 17 Tf",
+        "0 -24 Td",
+        "(" + escaparPdf(dados.nome) + ") Tj",
+        "/F1 12 Tf",
+        "0 -24 Td",
+        "(Encargo: " + escaparPdf(dados.encargo) + ") Tj",
+        "0 -20 Td",
+        "(Igreja: " + escaparPdf(dados.tipoIgreja) + "  |  Setor: " + escaparPdf(dados.nomeSetor) + ") Tj",
+        "0 -20 Td",
+        "(Pastor Local: " + escaparPdf(dados.nomePastor) + ") Tj",
+        "0 -20 Td",
+        "(Pastor Presidente: " + escaparPdf(dados.pastorPresidente) + ") Tj",
+        "0 -26 Td",
+        "(Concluiu o Curso de Capacitacao para Obreiros (Licoes 1 a 8) com nota " + escaparPdf(dados.notaTexto) + ".) Tj",
+        "0 -24 Td",
+        "(Emitido em: " + escaparPdf(dataExtenso) + ") Tj",
+        "0 -24 Td",
+        "(Gilberto Moreira - Itanhanga-MT - Brasil) Tj",
+        "ET"
+      ].join("\n");
+
+      const streamContent = linhasPdf + "\n";
+      const obj1 = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n";
+      const obj2 = "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n";
+      const obj3 =
+        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n";
+      const obj4 = "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n";
+      const obj5 = "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n";
+      const obj6 =
+        "6 0 obj\n<< /Length " +
+        streamContent.length +
+        " >>\nstream\n" +
+        streamContent +
+        "endstream\nendobj\n";
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      const objetos = [obj1, obj2, obj3, obj4, obj5, obj6];
+
+      objetos.forEach((o) => {
+        offsets.push(pdf.length);
+        pdf += o;
+      });
+
+      const xrefPos = pdf.length;
+      pdf += "xref\n0 " + (objetos.length + 1) + "\n";
+      pdf += "0000000000 65535 f \n";
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      }
+      pdf +=
+        "trailer\n<< /Size " +
+        (objetos.length + 1) +
+        " /Root 1 0 R >>\nstartxref\n" +
+        xrefPos +
+        "\n%%EOF";
+
+      const blob = new Blob([pdf], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const nomeArquivo =
+        "Certificado-AVANCE-" +
+        escaparPdf(dados.nome)
+          .replace(/[^A-Za-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") +
+        ".pdf";
+      link.href = url;
+      link.download = nomeArquivo || "Certificado-AVANCE.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    formAvaliacaoGeral.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("avalNome").value.trim();
+      const encargo = document.getElementById("avalEncargo").value.trim();
+      const igrejaMarcada = formAvaliacaoGeral.querySelector('input[name="avalTipoIgreja"]:checked');
+      const nomeSetor = document.getElementById("avalNomeSetor").value.trim();
+      const nomePastor = document.getElementById("avalNomePastor").value.trim();
+      const pastorPresidente = document.getElementById("avalPastorPresidente").value.trim();
+
+      if (!nome || !encargo || !igrejaMarcada || !nomeSetor || !nomePastor || !pastorPresidente) {
+        resultadoAvaliacao.className = "resultado-avaliacao reprovado";
+        resultadoAvaliacao.innerHTML =
+          "<h3>Dados Incompletos</h3><p>Preencha Nome, Encargo, Igreja (Sede ou Setor), Nome do Setor, Nome do Pastor e Pastor Presidente.</p>";
+        return;
+      }
+
+      let acertos = 0;
+      for (let i = 1; i <= 10; i++) {
+        const chave = "q" + i;
+        const resp = formAvaliacaoGeral.querySelector('input[name="' + chave + '"]:checked');
+        if (resp && resp.value === gabaritoGeral[chave]) {
+          acertos++;
+        }
+      }
+
+      const nota = acertos.toFixed(1).replace(".", ",");
+      const aprovado = acertos >= 5;
+
+      if (aprovado) {
+        ultimoDadosAprovacao = {
+          nome,
+          encargo,
+          tipoIgreja: igrejaMarcada.value,
+          nomeSetor,
+          nomePastor,
+          pastorPresidente,
+          acertos,
+          notaTexto: nota + "/10,0"
+        };
+        resultadoAvaliacao.className = "resultado-avaliacao aprovado";
+        resultadoAvaliacao.innerHTML =
+          "<h3>PARABÉNS, " +
+          nome +
+          "!</h3>" +
+          "<p>Você obteve <strong>" +
+          acertos +
+          " de 10 acertos</strong> (média <strong>" +
+          nota +
+          "</strong>), atingindo a média mínima exigida de <strong>5,0</strong>.</p>" +
+          '<button type="button" id="btnGerarCertificadoPdf" class="btn-pdf">Gerar Certificado em PDF</button>';
+
+        document.getElementById("btnGerarCertificadoPdf").addEventListener("click", () => {
+          gerarPdfCertificado(ultimoDadosAprovacao);
+        });
+      } else {
+        ultimoDadosAprovacao = null;
+        resultadoAvaliacao.className = "resultado-avaliacao reprovado";
+        resultadoAvaliacao.innerHTML =
+          "<h3>Média Abaixo do Mínimo</h3>" +
+          "<p>Você obteve <strong>" +
+          acertos +
+          " de 10 acertos</strong> (média <strong>" +
+          nota +
+          "</strong>). A média mínima para aprovação é <strong>5,0</strong>. Revise o conteúdo das lições e tente novamente.</p>";
+      }
+
+      resultadoAvaliacao.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    inicializarCamposAula8();
+  </script>
+</body>
+</html>
