@@ -217,115 +217,6 @@
       background-color: #eaf1fb;
     }
 
-    /* Painel da Aula na mesma página */
-    #painelAula {
-      display: none;
-      margin-top: 24px;
-      background-color: #ffffff;
-      border: 2px solid #07285c;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 10px 26px rgba(7, 40, 92, 0.1);
-    }
-    #painelAula.ativo {
-      display: block;
-    }
-    .cabecalho-aula-repetido {
-      background: linear-gradient(135deg, #06214c 0%, #0d3d7d 100%);
-      color: #ffffff;
-      padding: 18px;
-      border-bottom: 4px solid #d49b1a;
-    }
-    .cabecalho-aula-topo {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .cabecalho-aula-marca {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .cabecalho-aula-marca img {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 2px solid #f0be3c;
-      background-color: #ffffff;
-    }
-    .cabecalho-aula-marca span {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #ffd35a;
-    }
-    .cabecalho-aula-repetido h2 {
-      font-size: 20px;
-      line-height: 1.25;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .cabecalho-aula-sub {
-      font-size: 13px;
-      color: #e8effa;
-    }
-    .corpo-aula-container {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .conteudo-aula-texto {
-      font-size: 15px;
-      color: #132238;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .conteudo-aula-texto ul {
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .box-diretriz {
-      background-color: #f4f7fb;
-      border-left: 4px solid #d49b1a;
-      padding: 12px 14px;
-      border-radius: 6px;
-      font-size: 14px;
-    }
-    .box-chamada-aula {
-      border: 2px solid #0d3d7d;
-      border-radius: 8px;
-      padding: 16px;
-      background-color: #f8fafc;
-    }
-    .box-chamada-aula h3 {
-      font-size: 17px;
-      color: #07285c;
-      font-weight: 800;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #cbd5e1;
-    }
-    .btn-voltar-grade {
-      background-color: #ffffff;
-      color: #07285c;
-      border: 2px solid #ffffff;
-      border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-voltar-grade:hover {
-      background-color: #eaf1fb;
-    }
-
     /* Modais */
     .modal-fundo {
       display: none;
@@ -496,7 +387,7 @@
       border-radius: 6px;
       padding: 8px 10px;
       font-size: 13px;
-      background-color: #ffffff;
+      background-color: #f8fafc;
     }
     .dica-numero {
       font-size: 12px;
@@ -540,81 +431,65 @@
       </button>
     </div>
     <div id="gradeTopicos" class="grade-topicos"></div>
-
-    <!-- Painel da Aula com Cabeçalho Repetido e Chamada Presencial da Aula -->
-    <section id="painelAula" aria-live="polite">
-      <div class="cabecalho-aula-repetido">
-        <div class="cabecalho-aula-topo">
-          <div class="cabecalho-aula-marca">
-            <img src="logo-192.png" alt="Logo AVANCE" />
-            <span>AVANCE — Capacitação para Obreiros (16h)</span>
-          </div>
-          <button type="button" id="btnVoltarGrade" class="btn-voltar-grade">Voltar para a Grade</button>
-        </div>
-        <h2 id="tituloAulaAberta">Aula</h2>
-        <p class="cabecalho-aula-sub">
-          Carga horária do tópico: 2 horas — Dias definidos pelo Pastor e/ou Superintendente Local.
-        </p>
-      </div>
-
-      <div class="corpo-aula-container">
-        <div id="corpoAulaAberta" class="conteudo-aula-texto"></div>
-
-        <div class="box-chamada-aula">
-          <h3 id="tituloChamadaAula">Chamada Presencial desta Aula</h3>
-          <form id="formChamadaAula">
-            <div class="grupo-campo">
-              <label class="rotulo" for="aulaData">Data</label>
-              <input type="date" id="aulaData" name="data" required />
-            </div>
-
-            <div class="grupo-campo">
-              <label class="rotulo" for="aulaNome">Nome do Cursando</label>
-              <input type="text" id="aulaNome" name="nome" placeholder="Nome completo" required />
-            </div>
-
-            <div class="grupo-campo">
-              <label class="rotulo" for="aulaModulo">Número e Nome do Módulo</label>
-              <input type="text" id="aulaModulo" name="modulo" readonly />
-            </div>
-
-            <div class="grupo-campo">
-              <span class="rotulo">Presente</span>
-              <div class="lista-presenca">
-                <label class="item-presenca">
-                  <input type="radio" name="presencaAula" value="Sim" required />
-                  <span>Sim ( )</span>
-                </label>
-                <label class="item-presenca">
-                  <input type="radio" name="presencaAula" value="Não" />
-                  <span>Não ( )</span>
-                </label>
-                <label class="item-presenca">
-                  <input type="radio" name="presencaAula" value="Justificado" />
-                  <span>Justificado ( )</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="grupo-campo">
-              <label class="rotulo" for="aulaNumeroPastor">WhatsApp do Pastor</label>
-              <input type="tel" id="aulaNumeroPastor" value="66 8433-2781" />
-              <div class="dica-numero">Padrão do Pastor: 66 8433-2781.</div>
-            </div>
-
-            <div class="botoes-chamada">
-              <button type="submit" class="btn-confirmar">Registrar e Enviar ao Pastor</button>
-              <button type="button" id="btnAbrirHistoricoDestAula" class="btn-whatsapp">
-                Enviar Histórico desta Aula (Outro Número / Pastor)
-              </button>
-            </div>
-
-            <div id="avisoChamadaAula" class="aviso-modal"></div>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <!-- Modal de Chamada -->
+  <div id="modalChamada" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+    <div class="modal-janela">
+      <div class="modal-cabecalho">
+        <h2 id="tituloModal">Chamada de Início de Aula</h2>
+        <button type="button" id="fecharModal" class="btn-x" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="formChamada">
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputData">Data</label>
+          <input type="date" id="inputData" name="data" required />
+        </div>
+
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputNome">Nome</label>
+          <input type="text" id="inputNome" name="nome" placeholder="Nome completo" required />
+        </div>
+
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputModulo">Número e Nome do Módulo</label>
+          <input type="text" id="inputModulo" name="modulo" readonly />
+        </div>
+
+        <div class="grupo-campo">
+          <span class="rotulo">Presente</span>
+          <div class="lista-presenca">
+            <label class="item-presenca">
+              <input type="radio" name="presenca" value="Sim" required />
+              <span>Sim ( )</span>
+            </label>
+            <label class="item-presenca">
+              <input type="radio" name="presenca" value="Não" />
+              <span>Não ( )</span>
+            </label>
+            <label class="item-presenca">
+              <input type="radio" name="presenca" value="Justificado" />
+              <span>Justificado ( )</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputNumeroPastor">WhatsApp do Pastor</label>
+          <input type="tel" id="inputNumeroPastor" value="66 8433-2781" />
+          <div class="dica-numero">Padrão do Pastor: 66 8433-2781.</div>
+        </div>
+
+        <div class="botoes-chamada">
+          <button type="submit" class="btn-confirmar">Confirmar e Abrir Aula</button>
+          <button type="button" id="cancelarModal" class="btn-cancelar">Cancelar</button>
+        </div>
+
+        <div id="avisoChamada" class="aviso-modal"></div>
+      </form>
+    </div>
+  </div>
 
   <!-- Modal de Histórico e Envio para Outro Número -->
   <div id="modalHistorico" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloHistorico">
@@ -668,108 +543,64 @@
     const modulos = [
       {
         numero: 1,
+        arquivo: "2.html",
         titulo: "Chamado, Vocação e o Coração do Obreiro",
-        resumo: "Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto.",
-        objetivo: "Compreender a diferença entre ocupar uma função ou cargo e responder a um chamado real de Deus, examinando intenções e fidelidade no serviço oculto.",
-        pontos: [
-          "Função ou cargo na estrutura local versus vocação e chamado divino.",
-          "Motivações corretas: servir a Deus e edificar o corpo, longe de vaidade ou posição.",
-          "O valor do chamado oculto, das tarefas discretas e da constância quando ninguém está vendo."
-        ]
+        resumo: "Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto."
       },
       {
         numero: 2,
+        arquivo: "3.html",
         titulo: "Caráter Cristão, Integridade e Vida Devocional",
-        resumo: "Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes.",
-        objetivo: "Firmar o serviço cristão sobre um caráter íntegro e uma vida devocional constante que se mantém firme dentro de casa, no trabalho e nas redes sociais.",
-        pontos: [
-          "O caráter como fundamento indispensável para sustentar qualquer responsabilidade ministerial.",
-          "Disciplinas espirituais práticas: leitura bíblica diária, oração, jejum e arrependimento sincero.",
-          "Coerência de testemunho no lar, no ambiente profissional e na postura pública/digital."
-        ]
+        resumo: "Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes."
       },
       {
         numero: 3,
+        arquivo: "4.html",
         titulo: "Fidelidade às Escrituras e Manuseio Correto da Palavra",
-        resumo: "Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral.",
-        objetivo: "Lidar com a Palavra de Deus com reverência, clareza e fidelidade doutrinária, comunicando com boa didática e respeito às pessoas.",
-        pontos: [
-          "Interpretação bíblica respeitando o contexto histórico, literário e o sentido do texto.",
-          "Guarda da sã doutrina sem achismos, sensacionalismo ou distorções.",
-          "Clareza na comunicação, boa dicção, postura respeitosa e zero tolerância a constrangimentos ou assédio moral."
-        ]
+        resumo: "Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral."
       },
       {
         numero: 4,
+        arquivo: "5.html",
         titulo: "Ética Ministerial, Confidencialidade e Limites Saudáveis",
-        resumo: "Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão.",
-        objetivo: "Praticar ética cristã, guardar confidências com lealdade e manter limites saudáveis para proteger a unidade da igreja.",
-        pontos: [
-          "Sigilo e confidencialidade sobre relatos, aconselhamentos e situações sensíveis da membresia.",
-          "Limites saudáveis nas relações, nas finanças e no envolvimento emocional.",
-          "Rejeição firme à murmuração, fofoca, comentários paralelos e atitudes que geram divisão."
-        ]
+        resumo: "Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão."
       },
       {
         numero: 5,
+        arquivo: "6.html",
         titulo: "Maturidade Emocional, Equilíbrio na Rotina e Gestão de Crises",
-        resumo: "Equilíbrio nas fases do dia a dia, prevenção à exaustão e apoio em momentos de dor ou conflito.",
-        objetivo: "Desenvolver equilíbrio emocional na rotina e prudência diante de crises, prevenindo desgaste excessivo e servindo com serenidade.",
-        pontos: [
-          "Estabilidade emocional em meio às pressões e oscilações da rotina diária.",
-          "Prevenção à exaustão física, mental e espiritual por meio de descanso e mordomia do tempo.",
-          "Postura sóbria, calma e bíblica em momentos de crise, luto ou conflito."
-        ]
+        resumo: "Equilíbrio nas fases do dia a dia, prevenção à exaustão e apoio em momentos de dor ou conflito."
       },
       {
         numero: 6,
+        arquivo: "7.html",
         titulo: "Submissão, Unidade, Comunhão e Trabalho em Equipe",
-        resumo: "Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios.",
-        objetivo: "Fortalecer a unidade e o trabalho em equipe por meio da submissão cristã, respeito à ordem e comunicação transparente.",
-        pontos: [
-          "Comunhão sincera e espírito de cooperação entre obreiros e departamentos.",
-          "Respeito à hierarquia bíblica e à liderança constituída (Pastor e Superintendente Local).",
-          "Diálogo franco, respeitoso e construtivo para alinhar rotas sem resistência oculta."
-        ]
+        resumo: "Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios."
       },
       {
         numero: 7,
+        arquivo: "8.html",
         titulo: "Acolhimento, Cuidado Pastoral e Serviço Prático",
-        resumo: "Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples.",
-        objetivo: "Cultivar hospitalidade genuína, cuidado próximo com os novos na fé e excelência no serviço prático cotidiano.",
-        pontos: [
-          "Recepção acolhedora e respeitosa de visitantes e novos convertidos.",
-          "Acompanhamento, atenção e oração por aqueles que precisam de cuidado pastoral.",
-          "Zelo e capricho na organização, ordem e tarefas práticas da casa de Deus."
-        ]
+        resumo: "Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples."
       },
       {
         numero: 8,
+        arquivo: "9.html",
         titulo: "Visão de Avanço, Perseverança e Frutificação",
-        resumo: "Crescimento em maturidade e constância, superação de provas e formação de novos servos.",
-        objetivo: "Manter firmeza e visão de avanço a longo prazo, perseverando nas provas e preparando novos obreiros com o mesmo padrão.",
-        pontos: [
-          "Constância e maturidade progressiva ao longo da caminhada cristã e ministerial.",
-          "Perseverança firme diante de provas, lutas e demoras no processo.",
-          "Discipulado e formação de novos servos comprometidos com a Palavra e o serviço."
-        ]
+        resumo: "Crescimento em maturidade e constância, superação de provas e formação de novos servos."
       }
     ];
 
     const gradeEl = document.getElementById("gradeTopicos");
-    const painelAula = document.getElementById("painelAula");
-    const tituloAulaAberta = document.getElementById("tituloAulaAberta");
-    const corpoAulaAberta = document.getElementById("corpoAulaAberta");
-    const btnVoltarGrade = document.getElementById("btnVoltarGrade");
-
-    const tituloChamadaAula = document.getElementById("tituloChamadaAula");
-    const formChamadaAula = document.getElementById("formChamadaAula");
-    const aulaData = document.getElementById("aulaData");
-    const aulaNome = document.getElementById("aulaNome");
-    const aulaModulo = document.getElementById("aulaModulo");
-    const aulaNumeroPastor = document.getElementById("aulaNumeroPastor");
-    const avisoChamadaAula = document.getElementById("avisoChamadaAula");
-    const btnAbrirHistoricoDestAula = document.getElementById("btnAbrirHistoricoDestAula");
+    const modalEl = document.getElementById("modalChamada");
+    const fecharModalBtn = document.getElementById("fecharModal");
+    const cancelarModalBtn = document.getElementById("cancelarModal");
+    const formChamada = document.getElementById("formChamada");
+    const inputData = document.getElementById("inputData");
+    const inputNome = document.getElementById("inputNome");
+    const inputModulo = document.getElementById("inputModulo");
+    const inputNumeroPastor = document.getElementById("inputNumeroPastor");
+    const avisoChamada = document.getElementById("avisoChamada");
 
     const modalHistorico = document.getElementById("modalHistorico");
     const btnAbrirHistoricoGeral = document.getElementById("btnAbrirHistoricoGeral");
@@ -783,7 +614,7 @@
     const btnEnviarHistoricoWhatsApp = document.getElementById("btnEnviarHistoricoWhatsApp");
     const avisoHistorico = document.getElementById("avisoHistorico");
 
-    let aulaAtual = null;
+    let moduloAtual = null;
 
     function formatarTelefoneWhatsApp(valor) {
       let digitos = (valor || "").replace(/\D/g, "");
@@ -813,51 +644,6 @@
       });
     }
 
-    function prepararChamadaDaAula(mod) {
-      aulaAtual = mod;
-      tituloChamadaAula.textContent = "Chamada Presencial — Aula " + mod.numero + " (" + mod.titulo + ")";
-      aulaModulo.value = "Módulo " + mod.numero + " — " + mod.titulo;
-
-      const hoje = new Date();
-      const yyyy = hoje.getFullYear();
-      const mm = String(hoje.getMonth() + 1).padStart(2, "0");
-      const dd = String(hoje.getDate()).padStart(2, "0");
-      aulaData.value = yyyy + "-" + mm + "-" + dd;
-
-      const ultimoNome = localStorage.getItem("avance_nome_obreiro");
-      aulaNome.value = ultimoNome ? ultimoNome : "";
-
-      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
-      aulaNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
-
-      formChamadaAula.querySelectorAll('input[name="presencaAula"]').forEach((r) => {
-        r.checked = false;
-      });
-
-      avisoChamadaAula.className = "aviso-modal";
-      avisoChamadaAula.textContent = "";
-    }
-
-    function abrirAulaNaPagina(mod) {
-      tituloAulaAberta.textContent = "Aula " + mod.numero + " — " + mod.titulo;
-      const itensHtml = mod.pontos.map((p) => "<li>" + p + "</li>").join("");
-      corpoAulaAberta.innerHTML =
-        '<div class="box-diretriz"><strong>Resumo:</strong> ' + mod.resumo + "</div>" +
-        "<p><strong>Objetivo da aula:</strong> " + mod.objetivo + "</p>" +
-        "<p><strong>Conteúdo essencial (2 horas):</strong></p>" +
-        "<ul>" + itensHtml + "</ul>" +
-        '<div class="box-diretriz"><strong>Orientação:</strong> Os dias de realização desta aula seguem a programação definida pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.</div>';
-
-      prepararChamadaDaAula(mod);
-      painelAula.classList.add("ativo");
-      painelAula.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    btnVoltarGrade.addEventListener("click", () => {
-      painelAula.classList.remove("ativo");
-      gradeEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
     function montarGrade() {
       modulos.forEach((mod) => {
         const card = document.createElement("article");
@@ -869,20 +655,20 @@
               '<span class="badge-aula">Tópico ' + mod.numero + "</span>" +
               '<span class="badge-horas">2 horas</span>' +
             "</div>" +
-            '<a class="link-topico" href="#aula-' + mod.numero + '" data-aula="' + mod.numero + '">' +
+            '<a class="link-topico" href="' + mod.arquivo + '" data-aula="' + mod.numero + '">' +
               mod.numero + ". " + mod.titulo +
             "</a>" +
             '<p class="descricao-topico">' + mod.resumo + "</p>" +
           "</div>" +
           '<div class="rodape-card">' +
-            '<button type="button" class="btn-abrir-aula" data-aula="' + mod.numero + '">Iniciar Aula</button>' +
+            '<a class="btn-abrir-aula" href="' + mod.arquivo + '" data-aula="' + mod.numero + '">Iniciar Aula</a>' +
             '<button type="button" class="btn-hist-modulo" data-hist="' + mod.numero + '">Histórico da Aula</button>' +
           "</div>";
 
-        card.querySelectorAll("[data-aula]").forEach((gatilho) => {
+        card.querySelectorAll("a[data-aula]").forEach((gatilho) => {
           gatilho.addEventListener("click", (e) => {
             e.preventDefault();
-            abrirAulaNaPagina(mod);
+            abrirChamada(mod);
           });
         });
 
@@ -894,34 +680,66 @@
       });
     }
 
-    formChamadaAula.addEventListener("submit", (e) => {
+    function abrirChamada(mod) {
+      moduloAtual = mod;
+      inputModulo.value = "Módulo " + mod.numero + " — " + mod.titulo;
+
+      const hoje = new Date();
+      const yyyy = hoje.getFullYear();
+      const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+      const dd = String(hoje.getDate()).padStart(2, "0");
+      inputData.value = yyyy + "-" + mm + "-" + dd;
+
+      const ultimoNome = localStorage.getItem("avance_nome_obreiro");
+      inputNome.value = ultimoNome ? ultimoNome : "";
+
+      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
+      inputNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
+
+      formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
+        r.checked = false;
+      });
+
+      avisoChamada.className = "aviso-modal";
+      avisoChamada.textContent = "";
+
+      modalEl.classList.add("aberto");
+      inputNome.focus();
+    }
+
+    function fecharChamada() {
+      modalEl.classList.remove("aberto");
+      moduloAtual = null;
+    }
+
+    formChamada.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!aulaAtual) return;
+      if (!moduloAtual) return;
 
-      const marcada = formChamadaAula.querySelector('input[name="presencaAula"]:checked');
-      const nomeLimpo = aulaNome.value.trim();
-      const fonePastorLimpo = formatarTelefoneWhatsApp(aulaNumeroPastor.value);
+      const marcada = formChamada.querySelector('input[name="presenca"]:checked');
+      const nomeLimpo = inputNome.value.trim();
+      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroPastor.value);
 
-      if (!aulaData.value || !nomeLimpo || !marcada) {
-        avisoChamadaAula.className = "aviso-modal erro";
-        avisoChamadaAula.textContent = "Preencha Data, Nome do Cursando e marque Sim, Não ou Justificado.";
+      if (!inputData.value || !nomeLimpo || !marcada) {
+        avisoChamada.className = "aviso-modal erro";
+        avisoChamada.textContent = "Preencha Data, Nome e marque Sim, Não ou Justificado.";
         return;
       }
 
       if (!fonePastorLimpo) {
-        avisoChamadaAula.className = "aviso-modal erro";
-        avisoChamadaAula.textContent = "Informe um número válido para o Pastor.";
+        avisoChamada.className = "aviso-modal erro";
+        avisoChamada.textContent = "Informe um número válido para o Pastor.";
         return;
       }
 
       localStorage.setItem("avance_nome_obreiro", nomeLimpo);
-      localStorage.setItem("avance_numero_pastor", aulaNumeroPastor.value.trim());
+      localStorage.setItem("avance_numero_pastor", inputNumeroPastor.value.trim());
 
       const registro = {
-        numeroModulo: aulaAtual.numero,
-        data: aulaData.value,
+        numeroModulo: moduloAtual.numero,
+        data: inputData.value,
         nome: nomeLimpo,
-        modulo: aulaModulo.value,
+        modulo: inputModulo.value,
         presenca: marcada.value,
         horaRegistro: new Date().toISOString()
       };
@@ -931,22 +749,22 @@
       localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
 
       const textoWhatsApp =
-        "*CHAMADA PRESENCIAL — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
+        "*CHAMADA — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
         "*Data:* " + formatarDataBR(registro.data) + "\n" +
         "*Nome:* " + registro.nome + "\n" +
         "*Módulo:* " + registro.modulo + "\n" +
         "*Presente:* " + registro.presenca;
 
       const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
+      const destino = moduloAtual.arquivo;
 
-      avisoChamadaAula.className = "aviso-modal ok";
-      avisoChamadaAula.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo WhatsApp do Pastor...";
+      avisoChamada.className = "aviso-modal ok";
+      avisoChamada.textContent = "Chamada registrada. Abrindo " + destino + "...";
 
       window.open(urlWa, "_blank", "noopener");
-    });
-
-    btnAbrirHistoricoDestAula.addEventListener("click", () => {
-      abrirHistorico(aulaAtual ? String(aulaAtual.numero) : "TODOS");
+      setTimeout(() => {
+        window.location.href = destino;
+      }, 450);
     });
 
     function atualizarVisibilidadeOutroNumero() {
@@ -1072,6 +890,12 @@
       avisoHistorico.className = "aviso-modal ok";
       avisoHistorico.textContent = "Histórico preparado no WhatsApp.";
       window.open(url, "_blank", "noopener");
+    });
+
+    fecharModalBtn.addEventListener("click", fecharChamada);
+    cancelarModalBtn.addEventListener("click", fecharChamada);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) fecharChamada();
     });
 
     btnAbrirHistoricoGeral.addEventListener("click", () => abrirHistorico("TODOS"));
