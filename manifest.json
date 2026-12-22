@@ -1,0 +1,25 @@
+{
+"name": "Curso de Capacitação para Obreiros — AVANCE",
+"short_name": "Capacitação Obreiros",
+"description": "AVANCE — Ultrapassando Limites! Curso de Capacitação para Obreiros por Gilberto Moreira.",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#07285c",
+"theme_color": "#07285c",
+"icons": [
+{
+"src": "logo-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any maskable"
+},
+{
+"src": "logo-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any maskable"
+}
+ ]
+}
