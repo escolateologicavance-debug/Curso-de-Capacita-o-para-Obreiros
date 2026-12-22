@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aula 2 — AVANCE Capacitação para Obreiros</title>
+<meta name="theme-color" content="#07285c" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="logo-192.png" />
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+background-color: #ffffff;
+color: #132238;
+font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+line-height: 1.55;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+header.topo {
+background: linear-gradient(135deg, #06214c 0%, #0d3d7d 100%);
+color: #ffffff;
+padding: 24px 18px 28px;
+border-bottom: 4px solid #d49b1a;
+}
+.topo-interno {
+max-width: 860px;
+margin: 0 auto;
+}
+.topo-marca {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 14px;
+}
+.topo-marca img {
+width: 52px;
+height: 52px;
+border-radius: 10px;
+object-fit: cover;
+border: 2px solid #f0be3c;
+background-color: #ffffff;
+}
+.topo-selo {
+font-size: 13px;
+font-weight: 800;
+letter-spacing: 0.6px;
+text-transform: uppercase;
+color: #ffffff;
+}
+h1 {
+font-size: 26px;
+line-height: 1.22;
+margin-bottom: 12px;
+font-weight: 800;
+}
+.boas-vindas {
+font-size: 15px;
+color: #eef4fc;
+margin-bottom: 16px;
+}
+.aviso-carga {
+background-color: #ffffff;
+color: #132238;
+border-left: 5px solid #d49b1a;
+border-radius: 8px;
+padding: 14px 16px;
+font-size: 14px;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+.aviso-carga strong {
+color: #07285c;
+}
+main {
+flex: 1;
+max-width: 860px;
+width: 100%;
+margin: 0 auto;
+padding: 22px 16px 36px;
+display: flex;
+flex-direction: column;
+gap: 18px;
+}
+.barra-navegacao {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding-bottom: 10px;
+border-bottom: 2px solid #e2e8f0;
+}
+.badge-modulo {
+display: inline-block;
+background-color: #eaf1fb;
+color: #07285c;
+font-size: 12px;
+font-weight: 800;
+padding: 4px 10px;
+border-radius: 4px;
+text-transform: uppercase;
+}
+.btn-voltar {
+background-color: #07285c;
+color: #ffffff;
+text-decoration: none;
+border: none;
+border-radius: 6px;
+padding: 8px 14px;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+}
+.btn-voltar:hover {
+background-color: #0d3d7d;
+}
+.bloco-conteudo {
+background-color: #ffffff;
+border: 1px solid #cbd5e1;
+border-top: 4px solid #0d3d7d;
+border-radius: 8px;
+padding: 18px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+box-shadow: 0 2px 8px rgba(7, 40, 92, 0.05);
+}
+.bloco-conteudo h2 {
+font-size: 20px;
+color: #07285c;
+font-weight: 800;
+line-height: 1.3;
+}
+.bloco-conteudo h3 {
+font-size: 16px;
+color: #07285c;
+font-weight: 800;
+margin-top: 4px;
+}
+.bloco-conteudo p {
+font-size: 15px;
+color: #132238;
+}
+.bloco-conteudo ul {
+padding-left: 20px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+font-size: 15px;
+}
+.box-destaque {
+background-color: #f8fafc;
+border-left: 4px solid #d49b1a;
+border-radius: 6px;
+padding: 12px 14px;
+font-size: 14px;
+color: #132238;
+}
+.figura-aula {
+margin: 4px 0;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+overflow: hidden;
+background-color: #f8fafc;
+}
+.figura-aula img {
+display: block;
+width: 100%;
+max-height: 360px;
+object-fit: cover;
+}
+.card-teologia {
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+padding: 12px 14px;
+background-color: #ffffff;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.card-teologia strong {
+color: #07285c;
+font-size: 14px;
+}
+.card-teologia span {
+font-size: 14px;
+color: #334155;
+}
+
+/* Chamada Presencial da Aula */
+.bloco-chamada {
+background-color: #ffffff;
+border: 2px solid #0d3d7d;
+border-radius: 8px;
+padding: 18px;
+box-shadow: 0 2px 8px rgba(7, 40, 92, 0.05);
+}
+.bloco-chamada h2 {
+font-size: 18px;
+color: #07285c;
+font-weight: 800;
+margin-bottom: 14px;
+padding-bottom: 8px;
+border-bottom: 1px solid #e2e8f0;
+}
+.grupo-campo {
+margin-bottom: 14px;
+}
+.grupo-campo label.rotulo {
+display: block;
+font-size: 13px;
+font-weight: 700;
+color: #07285c;
+margin-bottom: 5px;
+}
+.grupo-campo input[type="date"],
+.grupo-campo input[type="text"],
+.grupo-campo input[type="tel"],
+.grupo-campo select {
+width: 100%;
+padding: 10px 12px;
+font-size: 14px;
+border: 1px solid #94a3b8;
+border-radius: 6px;
+background-color: #ffffff;
+color: #132238;
+}
+.grupo-campo input[readonly] {
+background-color: #f1f5f9;
+font-weight: 700;
+color: #07285c;
+}
+.lista-presenca {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+margin-top: 4px;
+}
+.item-presenca {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+}
+.dica-numero {
+font-size: 12px;
+color: #475569;
+margin-top: 4px;
+}
+.botoes-acao {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 16px;
+}
+.btn-confirmar {
+flex: 1;
+min-width: 180px;
+background-color: #07285c;
+color: #ffffff;
+border: none;
+border-radius: 6px;
+padding: 11px 14px;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+}
+.btn-confirmar:hover {
+background-color: #0d3d7d;
+}
+.btn-whatsapp {
+flex: 1;
+min-width: 180px;
+background-color: #15803d;
+color: #ffffff;
+border: none;
+border-radius: 6px;
+padding: 11px 14px;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+}
+.btn-whatsapp:hover {
+background-color: #166534;
+}
+.btn-cancelar {
+background-color: #ffffff;
+color: #07285c;
+border: 1px solid #07285c;
+border-radius: 6px;
+padding: 11px 14px;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+}
+.aviso-status {
+margin-top: 12px;
+padding: 9px 12px;
+border-radius: 6px;
+font-size: 13px;
+font-weight: 700;
+display: none;
+}
+.aviso-status.ok {
+display: block;
+background-color: #dcfce7;
+color: #14532d;
+border: 1px solid #86efac;
+}
+.aviso-status.erro {
+display: block;
+background-color: #fee2e2;
+color: #7f1d1d;
+border: 1px solid #fca5a5;
+}
+
+/* Modal de Histórico da Aula 2 */
+.modal-fundo {
+display: none;
+position: fixed;
+inset: 0;
+background-color: rgba(6, 22, 46, 0.72);
+z-index: 2000;
+align-items: center;
+justify-content: center;
+padding: 16px;
+}
+.modal-fundo.aberto {
+display: flex;
+}
+.modal-janela {
+background-color: #ffffff;
+color: #132238;
+width: 100%;
+max-width: 480px;
+border-radius: 10px;
+border-top: 5px solid #d49b1a;
+padding: 20px;
+box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+max-height: 92vh;
+overflow-y: auto;
+}
+.modal-cabecalho {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding-bottom: 10px;
+margin-bottom: 14px;
+border-bottom: 1px solid #e2e8f0;
+}
+.modal-cabecalho h2 {
+font-size: 18px;
+color: #07285c;
+font-weight: 800;
+}
+.btn-x {
+width: 32px;
+height: 32px;
+border-radius: 6px;
+border: 1px solid #cbd5e1;
+background-color: #f8fafc;
+color: #0f172a;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+}
+.lista-registros {
+display: flex;
+flex-direction: column;
+gap: 8px;
+margin: 12px 0;
+max-height: 220px;
+overflow-y: auto;
+}
+.item-registro {
+border: 1px solid #cbd5e1;
+border-radius: 6px;
+padding: 8px 10px;
+font-size: 13px;
+background-color: #f8fafc;
+}
+
+footer.rodape-principal {
+background-color: #07285c;
+color: #ffffff;
+text-align: center;
+padding: 16px;
+font-size: 14px;
+font-weight: 700;
+border-top: 3px solid #d49b1a;
+}
+</style>
+</head>
+<body>
+<header class="topo">
+<div class="topo-interno">
+<div class="topo-marca">
+<img src="logo-192.png" alt="Logo AVANCE — Capacitação para Obreiros" />
+<span class="topo-selo">AVANCE — Ultrapassando Limites!</span>
+</div>
+<h1>Curso de Capacitação para Obreiros</h1>
+<p class="boas-vindas">
+Seja muito bem-vindo ao <strong>Curso de Capacitação para Obreiros</strong>. Este curso foi estruturado para edificar, alinhar e capacitar servos na casa de Deus com reverência, caráter, comunhão e fidelidade às Escrituras.
+</p>
+<div class="aviso-carga">
+<strong>Carga Horária Total: 16 horas</strong> — divididas em <strong>8 tópicos de 2 horas cada</strong>. Os dias de realização das aulas serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
+</div>
+</div>
+</header>
+
+<main>
+<div class="barra-navegacao">
+<span class="badge-modulo">Tópico 2 • Carga Horária: 2 horas</span>
+<a href="1.html" class="btn-voltar">← Voltar para a Grade</a>
+</div>
+
+<article class="bloco-conteudo">
+<h2>2. Caráter Cristão, Integridade e Vida Devocional</h2>
+<div class="box-destaque">
+<strong>Eixo do Tópico:</strong> Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes.
+</div>
+
+<figure class="figura-aula">
+<img src="img-2.png" alt="Caráter Cristão, Integridade e Vida Devocional" />
+</figure>
+
+<h3>1. O Caráter como Alicerce do Serviço</h3>
+<p>
+Dons e habilidades abrem espaço, mas é o caráter que sustenta o obreiro no tempo. A integridade significa ser verdadeiro por dentro e por fora, guardando a palavra dada, a honestidade e o temor de Deus em qualquer circunstância.
+</p>
+
+<h3>2. Disciplinas Espirituais e Coerência em Todos os Ambientes</h3>
+<ul>
+<li><strong>Vida devocional constante:</strong> leitura bíblica diária, oração, jejum e exame de consciência para manter o coração vigilante.</li>
+<li><strong>Família e lar:</strong> honra, paciência, mansidão e exemplo dentro de casa, onde o testemunho é testado de perto.</li>
+<li><strong>Trabalho e redes sociais:</strong> responsabilidade profissional, palavra limpa, prudência ao publicar ou comentar e coerência com o evangelho.</li>
+</ul>
+
+<h3>3. Contextualização Bíblica</h3>
+<ul>
+<li><strong>1 Timóteo 3:1–7 e Tito 1:6–9:</strong> A centralidade do caráter irrepreensível, domínio próprio e bom testemunho na vida do servo de Deus.</li>
+<li><strong>Salmo 15:1–5:</strong> O retrato de quem anda em integridade, pratica a justiça e fala a verdade de coração.</li>
+<li><strong>Provérbios 11:3:</strong> A integridade dos retos os guia, enquanto a falsidade destrói os infiéis.</li>
+</ul>
+
+<h3>4. Perspectiva Teológica (Primitiva e Contemporânea)</h3>
+<div class="card-teologia">
+<strong>Teologia Primitiva (Clemente de Roma e Cipriano de Cartago):</strong>
+<span>A tradição cristã antiga ressaltava que a vida espiritual autêntica se mede pela constância da conduta, pureza de propósito e coerência entre o que se confessa na assembleia e o que se vive no dia a dia.</span>
+</div>
+<div class="card-teologia">
+<strong>Teologia Contemporânea (J. I. Packer e Russell Moore):</strong>
+<span>A reflexão teológica atual destaca que a integridade nasce da comunhão contínua com Deus e recusa a duplicidade entre vida pública e privada, moldando a consciência no lar, no trabalho e na cultura digital.</span>
+</div>
+
+<div class="box-destaque">
+<strong>Diretriz de Realização:</strong> Os dias de realização desta aula serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
+</div>
+</article>
+
+<section class="bloco-chamada" aria-labelledby="tituloChamadaAula2">
+<h2 id="tituloChamadaAula2">Chamada Presencial — Aula 2</h2>
+
+<form id="formChamadaAula2">
+<div class="grupo-campo">
+<label class="rotulo" for="inputDataAula2">Data</label>
+<input type="date" id="inputDataAula2" name="data" required />
+</div>
+
+<div class="grupo-campo">
+<label class="rotulo" for="inputNomeAula2">Nome</label>
+<input type="text" id="inputNomeAula2" name="nome" placeholder="Nome completo" required />
+</div>
+
+<div class="grupo-campo">
+<label class="rotulo" for="inputModuloAula2">Número e Nome do Módulo</label>
+<input type="text" id="inputModuloAula2" name="modulo" value="Módulo 2 — Caráter Cristão, Integridade e Vida Devocional" readonly />
+</div>
+
+<div class="grupo-campo">
+<span class="rotulo">Presente</span>
+<div class="lista-presenca">
+<label class="item-presenca">
+<input type="radio" name="presencaAula2" value="Sim" required />
+<span>Sim ( )</span>
+</label>
+<label class="item-presenca">
+<input type="radio" name="presencaAula2" value="Não" />
+<span>Não ( )</span>
+</label>
+<label class="item-presenca">
+<input type="radio" name="presencaAula2" value="Justificado" />
+<span>Justificado ( )</span>
+</label>
+</div>
+</div>
+
+<div class="grupo-campo">
+<label class="rotulo" for="inputNumeroPastorAula2">WhatsApp do Pastor</label>
+<input type="tel" id="inputNumeroPastorAula2" value="66 8433-2781" />
+<div class="dica-numero">Padrão do Pastor: 66 8433-2781.</div>
+</div>
+
+<div class="botoes-acao">
+<button type="submit" class="btn-confirmar">Registrar e Enviar ao Pastor</button>
+<button type="button" id="btnAbrirHistoricoAula2" class="btn-whatsapp">
+Histórico da Aula 2 / Outro Número
+</button>
+</div>
+
+<div id="avisoChamadaAula2" class="aviso-status"></div>
+</form>
+</section>
+</main>
+
+<!-- Modal de Histórico da Aula 2 e Envio para Outro Número -->
+<div id="modalHistoricoAula2" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModalHist2">
+<div class="modal-janela">
+<div class="modal-cabecalho">
+<h2 id="tituloModalHist2">Histórico — Aula 2</h2>
+<button type="button" id="fecharModalHist2" class="btn-x" aria-label="Fechar">✕</button>
+</div>
+
+<div class="grupo-campo">
+<label class="rotulo" for="selectDestinoHist2">Destinatário do Histórico da Aula 2</label>
+<select id="selectDestinoHist2">
+<option value="pastor">Pastor (66 8433-2781)</option>
+<option value="outro">Outro número (Superintendente / Secretaria / Liderança)</option>
+</select>
+</div>
+
+<div class="grupo-campo" id="wrapOutroNumeroHist2" style="display: none;">
+<label class="rotulo" for="inputOutroNumeroHist2">Número WhatsApp de Destino</label>
+<input type="tel" id="inputOutroNumeroHist2" placeholder="Ex.: 66 99999-9999" />
+<div class="dica-numero">Fica salvo no aparelho para os próximos envios do histórico.</div>
+</div>
+
+<div id="listaRegistrosAula2" class="lista-registros"></div>
+
+<div class="botoes-acao">
+<button type="button" id="btnEnviarHistoricoAula2" class="btn-whatsapp">
+Enviar Histórico no WhatsApp
+</button>
+<button type="button" id="fecharModalHist2Rodape" class="btn-cancelar">Fechar</button>
+</div>
+
+<div id="avisoHistoricoAula2" class="aviso-status"></div>
+</div>
+</div>
+
+<footer class="rodape-principal">
+Gilberto Moreira - Itanhangá-MT - Brasil
+</footer>
+
+<script>
+const NUMERO_MODULO_AULA = 2;
+const TITULO_MODULO_AULA = "Módulo 2 — Caráter Cristão, Integridade e Vida Devocional";
+const NUMERO_PASTOR_PADRAO = "66 8433-2781";
+
+const formChamadaAula2 = document.getElementById("formChamadaAula2");
+const inputDataAula2 = document.getElementById("inputDataAula2");
+const inputNomeAula2 = document.getElementById("inputNomeAula2");
+const inputModuloAula2 = document.getElementById("inputModuloAula2");
+const inputNumeroPastorAula2 = document.getElementById("inputNumeroPastorAula2");
+const avisoChamadaAula2 = document.getElementById("avisoChamadaAula2");
+
+const btnAbrirHistoricoAula2 = document.getElementById("btnAbrirHistoricoAula2");
+const modalHistoricoAula2 = document.getElementById("modalHistoricoAula2");
+const fecharModalHist2 = document.getElementById("fecharModalHist2");
+const fecharModalHist2Rodape = document.getElementById("fecharModalHist2Rodape");
+const selectDestinoHist2 = document.getElementById("selectDestinoHist2");
+const wrapOutroNumeroHist2 = document.getElementById("wrapOutroNumeroHist2");
+const inputOutroNumeroHist2 = document.getElementById("inputOutroNumeroHist2");
+const listaRegistrosAula2 = document.getElementById("listaRegistrosAula2");
+const btnEnviarHistoricoAula2 = document.getElementById("btnEnviarHistoricoAula2");
+const avisoHistoricoAula2 = document.getElementById("avisoHistoricoAula2");
+
+function formatarTelefoneWhatsApp(valor) {
+let digitos = (valor || "").replace(/\D/g, "");
+if (!digitos) return "";
+if (digitos.length <= 11 && !digitos.startsWith("55")) {
+digitos = "55" + digitos;
+}
+return digitos;
+}
+
+function formatarDataBR(isoData) {
+if (!isoData || !isoData.includes("-")) return isoData;
+const partes = isoData.split("-");
+return partes[2] + "/" + partes[1] + "/" + partes[0];
+}
+
+function obterChamadas() {
+return JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
+}
+
+function obterChamadasAula2() {
+return obterChamadas().filter(
+(item) =>
+Number(item.numeroModulo) === NUMERO_MODULO_AULA ||
+String(item.modulo || "").startsWith("Módulo 2 ")
+);
+}
+
+function inicializarCamposAula2() {
+const hoje = new Date();
+const yyyy = hoje.getFullYear();
+const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+const dd = String(hoje.getDate()).padStart(2, "0");
+inputDataAula2.value = yyyy + "-" + mm + "-" + dd;
+
+const ultimoNome = localStorage.getItem("avance_nome_obreiro");
+if (ultimoNome) inputNomeAula2.value = ultimoNome;
+
+const pastorSalvo = localStorage.getItem("avance_numero_pastor");
+inputNumeroPastorAula2.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
+
+inputModuloAula2.value = TITULO_MODULO_AULA;
+}
+
+formChamadaAula2.addEventListener("submit", (e) => {
+e.preventDefault();
+
+const marcada = formChamadaAula2.querySelector('input[name="presencaAula2"]:checked');
+const nomeLimpo = inputNomeAula2.value.trim();
+const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroPastorAula2.value);
+
+if (!inputDataAula2.value || !nomeLimpo || !marcada) {
+avisoChamadaAula2.className = "aviso-status erro";
+avisoChamadaAula2.textContent = "Preencha Data, Nome e marque Sim, Não ou Justificado.";
+return;
+}
+
+if (!fonePastorLimpo) {
+avisoChamadaAula2.className = "aviso-status erro";
+avisoChamadaAula2.textContent = "Informe um número válido para o Pastor.";
+return;
+}
+
+localStorage.setItem("avance_nome_obreiro", nomeLimpo);
+localStorage.setItem("avance_numero_pastor", inputNumeroPastorAula2.value.trim());
+
+const registro = {
+numeroModulo: NUMERO_MODULO_AULA,
+data: inputDataAula2.value,
+nome: nomeLimpo,
+modulo: TITULO_MODULO_AULA,
+presenca: marcada.value,
+horaRegistro: new Date().toISOString()
+};
+
+const lista = obterChamadas();
+lista.push(registro);
+localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
+
+const textoWhatsApp =
+"CHAMADA PRESENCIAL — AULA 2 (AVANCE)\n" +
+"Data: " + formatarDataBR(registro.data) + "\n" +
+"Nome: " + registro.nome + "\n" +
+"Módulo: " + registro.modulo + "\n" +
+"Presente: " + registro.presenca;
+
+const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
+
+avisoChamadaAula2.className = "aviso-status ok";
+avisoChamadaAula2.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo WhatsApp do Pastor...";
+
+window.open(urlWa, "_blank", "noopener");
+});
+
+function atualizarOutroNumeroHist2() {
+wrapOutroNumeroHist2.style.display = selectDestinoHist2.value === "outro" ? "block" : "none";
+}
+
+function renderizarListaAula2() {
+const registros = obterChamadasAula2();
+listaRegistrosAula2.innerHTML = "";
+avisoHistoricoAula2.className = "aviso-status";
+avisoHistoricoAula2.textContent = "";
+
+if (registros.length === 0) {
+listaRegistrosAula2.innerHTML =
+'<div class="item-registro">Nenhuma chamada registrada para a Aula 2 até o momento.</div>';
+return;
+}
+
+registros.forEach((item, idx) => {
+const div = document.createElement("div");
+div.className = "item-registro";
+div.textContent =
+(idx + 1) +
+". [" +
+formatarDataBR(item.data) +
+"] " +
+item.nome +
+" — Presente: " +
+item.presenca;
+listaRegistrosAula2.appendChild(div);
+});
+}
+
+function abrirHistoricoAula2() {
+const perfilSalvo = localStorage.getItem("avance_perfil_historico") || "pastor";
+selectDestinoHist2.value = perfilSalvo;
+
+const outroSalvo = localStorage.getItem("avance_outro_numero_historico") || "";
+inputOutroNumeroHist2.value = outroSalvo;
+
+atualizarOutroNumeroHist2();
+renderizarListaAula2();
+modalHistoricoAula2.classList.add("aberto");
+}
+
+function fecharHistoricoAula2() {
+modalHistoricoAula2.classList.remove("aberto");
+}
+
+btnEnviarHistoricoAula2.addEventListener("click", () => {
+const registros = obterChamadasAula2();
+if (registros.length === 0) {
+avisoHistoricoAula2.className = "aviso-status erro";
+avisoHistoricoAula2.textContent = "Não há registros de chamada da Aula 2 para enviar.";
+return;
+}
+
+let destinoDigits = "";
+localStorage.setItem("avance_perfil_historico", selectDestinoHist2.value);
+
+if (selectDestinoHist2.value === "pastor") {
+destinoDigits = formatarTelefoneWhatsApp(NUMERO_PASTOR_PADRAO);
+} else {
+localStorage.setItem("avance_outro_numero_historico", inputOutroNumeroHist2.value.trim());
+destinoDigits = formatarTelefoneWhatsApp(inputOutroNumeroHist2.value);
+if (!destinoDigits) {
+avisoHistoricoAula2.className = "aviso-status erro";
+avisoHistoricoAula2.textContent = "Digite o número de WhatsApp do outro destinatário.";
+return;
+}
+}
+
+const linhas = registros.map(
+(r, i) =>
+(i + 1) +
+". " +
+r.nome +
+" — Data: " +
+formatarDataBR(r.data) +
+" — Presente: " +
+r.presenca +
+""
+);
+
+const mensagem =
+"HISTÓRICO DE CHAMADAS — AULA 2 (AVANCE)\n" +
+"Módulo: " +
+TITULO_MODULO_AULA +
+"\n" +
+"Total de registros: " +
+registros.length +
+"\n\n" +
+linhas.join("\n");
+
+const url = "https://wa.me/" + destinoDigits + "?text=" + encodeURIComponent(mensagem);
+avisoHistoricoAula2.className = "aviso-status ok";
+avisoHistoricoAula2.textContent = "Histórico da Aula 2 preparado no WhatsApp.";
+window.open(url, "_blank", "noopener");
+});
+
+btnAbrirHistoricoAula2.addEventListener("click", abrirHistoricoAula2);
+fecharModalHist2.addEventListener("click", fecharHistoricoAula2);
+fecharModalHist2Rodape.addEventListener("click", fecharHistoricoAula2);
+modalHistoricoAula2.addEventListener("click", (e) => {
+if (e.target === modalHistoricoAula2) fecharHistoricoAula2();
+});
+selectDestinoHist2.addEventListener("change", atualizarOutroNumeroHist2);
+
+inicializarCamposAula2();
+</script>
+</body>
+</html>
