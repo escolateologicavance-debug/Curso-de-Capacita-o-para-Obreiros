@@ -83,15 +83,35 @@
       margin: 0 auto;
       padding: 22px 16px 36px;
     }
+    .barra-topo-grade {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
     .titulo-secao {
       font-size: 16px;
       font-weight: 800;
       color: #07285c;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 14px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid #e2e8f0;
+    }
+    .btn-historico-geral {
+      background-color: #ffffff;
+      color: #07285c;
+      border: 2px solid #07285c;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-historico-geral:hover {
+      background-color: #eaf1fb;
     }
     .grade-topicos {
       display: grid;
@@ -159,8 +179,10 @@
     }
     .rodape-card {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
+      gap: 8px;
       padding-top: 10px;
       border-top: 1px solid #e2e8f0;
     }
@@ -181,8 +203,21 @@
     .btn-abrir-aula:hover {
       background-color: #0d3d7d;
     }
+    .btn-hist-modulo {
+      background-color: #f8fafc;
+      color: #07285c;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-hist-modulo:hover {
+      background-color: #eaf1fb;
+    }
 
-    /* Modal de Chamada */
+    /* Modais */
     .modal-fundo {
       display: none;
       position: fixed;
@@ -200,7 +235,7 @@
       background-color: #ffffff;
       color: #132238;
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       border-radius: 10px;
       border-top: 5px solid #d49b1a;
       padding: 20px;
@@ -243,7 +278,9 @@
       margin-bottom: 5px;
     }
     .grupo-campo input[type="date"],
-    .grupo-campo input[type="text"] {
+    .grupo-campo input[type="text"],
+    .grupo-campo input[type="tel"],
+    .grupo-campo select {
       width: 100%;
       padding: 10px 12px;
       font-size: 14px;
@@ -273,11 +310,13 @@
     }
     .botoes-chamada {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       margin-top: 18px;
     }
     .btn-confirmar {
       flex: 1;
+      min-width: 170px;
       background-color: #07285c;
       color: #ffffff;
       border: none;
@@ -289,6 +328,21 @@
     }
     .btn-confirmar:hover {
       background-color: #0d3d7d;
+    }
+    .btn-whatsapp {
+      flex: 1;
+      min-width: 170px;
+      background-color: #15803d;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-whatsapp:hover {
+      background-color: #166534;
     }
     .btn-cancelar {
       background-color: #ffffff;
@@ -320,6 +374,26 @@
       color: #7f1d1d;
       border: 1px solid #fca5a5;
     }
+    .lista-registros {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .item-registro {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background-color: #f8fafc;
+    }
+    .dica-numero {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+    }
 
     footer.rodape-principal {
       background-color: #07285c;
@@ -350,10 +424,16 @@
   </header>
 
   <main>
-    <h2 class="titulo-secao">Grade dos 8 Tópicos do Curso</h2>
+    <div class="barra-topo-grade">
+      <h2 class="titulo-secao">Grade dos 8 Tópicos do Curso</h2>
+      <button type="button" id="btnAbrirHistoricoGeral" class="btn-historico-geral">
+        Histórico e Envio WhatsApp
+      </button>
+    </div>
     <div id="gradeTopicos" class="grade-topicos"></div>
   </main>
 
+  <!-- Modal de Chamada Individual -->
   <div id="modalChamada" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
     <div class="modal-janela">
       <div class="modal-cabecalho">
@@ -395,8 +475,14 @@
           </div>
         </div>
 
+        <div class="grupo-campo">
+          <label class="rotulo" for="inputNumeroPastor">WhatsApp do Pastor</label>
+          <input type="tel" id="inputNumeroPastor" value="66 8433-2781" />
+          <div class="dica-numero">Padrão do Pastor: 66 8433-2781 (envia para o WhatsApp ao confirmar).</div>
+        </div>
+
         <div class="botoes-chamada">
-          <button type="submit" class="btn-confirmar">Confirmar e Abrir Aula</button>
+          <button type="submit" class="btn-confirmar">Registrar e Enviar ao Pastor</button>
           <button type="button" id="cancelarModal" class="btn-cancelar">Cancelar</button>
         </div>
 
@@ -405,11 +491,55 @@
     </div>
   </div>
 
+  <!-- Modal de Histórico e Envio para Outro Número -->
+  <div id="modalHistorico" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloHistorico">
+    <div class="modal-janela">
+      <div class="modal-cabecalho">
+        <h2 id="tituloHistorico">Histórico de Chamadas</h2>
+        <button type="button" id="fecharHistorico" class="btn-x" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="grupo-campo">
+        <label class="rotulo" for="filtroModuloHistorico">Aula / Módulo do Histórico</label>
+        <select id="filtroModuloHistorico">
+          <option value="TODOS">Todas as aulas (1 a 8)</option>
+        </select>
+      </div>
+
+      <div class="grupo-campo">
+        <label class="rotulo" for="selectPerfilDestino">Destinatário do Histórico</label>
+        <select id="selectPerfilDestino">
+          <option value="pastor">Pastor (66 8433-2781)</option>
+          <option value="outro">Outro número (Superintendente / Secretaria / Liderança)</option>
+        </select>
+      </div>
+
+      <div class="grupo-campo" id="campoOutroNumeroWrap" style="display: none;">
+        <label class="rotulo" for="inputOutroNumero">Número WhatsApp de Destino</label>
+        <input type="tel" id="inputOutroNumero" placeholder="Ex.: 66 99999-9999" />
+        <div class="dica-numero">Fica salvo no aparelho para os próximos envios do histórico.</div>
+      </div>
+
+      <div id="listaRegistrosHistorico" class="lista-registros"></div>
+
+      <div class="botoes-chamada">
+        <button type="button" id="btnEnviarHistoricoWhatsApp" class="btn-whatsapp">
+          Enviar Histórico no WhatsApp
+        </button>
+        <button type="button" id="fecharHistoricoRodape" class="btn-cancelar">Fechar</button>
+      </div>
+
+      <div id="avisoHistorico" class="aviso-modal"></div>
+    </div>
+  </div>
+
   <footer class="rodape-principal">
     Gilberto Moreira - Itanhangá-MT - Brasil
   </footer>
 
   <script>
+    const NUMERO_PASTOR_PADRAO = "66 8433-2781";
+
     const modulos = [
       {
         numero: 1,
@@ -469,9 +599,50 @@
     const inputData = document.getElementById("inputData");
     const inputNome = document.getElementById("inputNome");
     const inputModulo = document.getElementById("inputModulo");
+    const inputNumeroPastor = document.getElementById("inputNumeroPastor");
     const avisoChamada = document.getElementById("avisoChamada");
 
+    const modalHistorico = document.getElementById("modalHistorico");
+    const btnAbrirHistoricoGeral = document.getElementById("btnAbrirHistoricoGeral");
+    const fecharHistoricoBtn = document.getElementById("fecharHistorico");
+    const fecharHistoricoRodapeBtn = document.getElementById("fecharHistoricoRodape");
+    const filtroModuloHistorico = document.getElementById("filtroModuloHistorico");
+    const selectPerfilDestino = document.getElementById("selectPerfilDestino");
+    const campoOutroNumeroWrap = document.getElementById("campoOutroNumeroWrap");
+    const inputOutroNumero = document.getElementById("inputOutroNumero");
+    const listaRegistrosHistorico = document.getElementById("listaRegistrosHistorico");
+    const btnEnviarHistoricoWhatsApp = document.getElementById("btnEnviarHistoricoWhatsApp");
+    const avisoHistorico = document.getElementById("avisoHistorico");
+
     let moduloAtual = null;
+
+    function formatarTelefoneWhatsApp(valor) {
+      let digitos = (valor || "").replace(/\D/g, "");
+      if (!digitos) return "";
+      if (digitos.length <= 11 && !digitos.startsWith("55")) {
+        digitos = "55" + digitos;
+      }
+      return digitos;
+    }
+
+    function formatarDataBR(isoData) {
+      if (!isoData || !isoData.includes("-")) return isoData;
+      const partes = isoData.split("-");
+      return partes[2] + "/" + partes[1] + "/" + partes[0];
+    }
+
+    function obterChamadas() {
+      return JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
+    }
+
+    function popularFiltroModulos() {
+      modulos.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = String(m.numero);
+        opt.textContent = "Módulo " + m.numero + " — " + m.titulo;
+        filtroModuloHistorico.appendChild(opt);
+      });
+    }
 
     function montarGrade() {
       modulos.forEach((mod) => {
@@ -479,25 +650,30 @@
         card.className = "card-topico";
 
         card.innerHTML =
-          '<div>' +
+          "<div>" +
             '<div class="card-meta">' +
-              '<span class="badge-aula">Tópico ' + mod.numero + '</span>' +
+              '<span class="badge-aula">Tópico ' + mod.numero + "</span>" +
               '<span class="badge-horas">2 horas</span>' +
-            '</div>' +
+            "</div>" +
             '<a class="link-topico" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">' +
-              mod.numero + '. ' + mod.titulo +
-            '</a>' +
-            '<p class="descricao-topico">' + mod.resumo + '</p>' +
-          '</div>' +
+              mod.numero + ". " + mod.titulo +
+            "</a>" +
+            '<p class="descricao-topico">' + mod.resumo + "</p>" +
+          "</div>" +
           '<div class="rodape-card">' +
             '<a class="btn-abrir-aula" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">Iniciar Aula</a>' +
-          '</div>';
+            '<button type="button" class="btn-hist-modulo" data-hist="' + mod.numero + '">Histórico da Aula</button>' +
+          "</div>";
 
         card.querySelectorAll("a[data-indice]").forEach((link) => {
           link.addEventListener("click", (e) => {
             e.preventDefault();
             abrirChamada(mod);
           });
+        });
+
+        card.querySelector("button[data-hist]").addEventListener("click", () => {
+          abrirHistorico(String(mod.numero));
         });
 
         gradeEl.appendChild(card);
@@ -516,6 +692,9 @@
 
       const ultimoNome = localStorage.getItem("avance_nome_obreiro");
       inputNome.value = ultimoNome ? ultimoNome : "";
+
+      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
+      inputNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
 
       formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
         r.checked = false;
@@ -539,6 +718,7 @@
 
       const marcada = formChamada.querySelector('input[name="presenca"]:checked');
       const nomeLimpo = inputNome.value.trim();
+      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroPastor.value);
 
       if (!inputData.value || !nomeLimpo || !marcada) {
         avisoChamada.className = "aviso-modal erro";
@@ -546,7 +726,17 @@
         return;
       }
 
+      if (!fonePastorLimpo) {
+        avisoChamada.className = "aviso-modal erro";
+        avisoChamada.textContent = "Informe um número válido para o Pastor.";
+        return;
+      }
+
+      localStorage.setItem("avance_nome_obreiro", nomeLimpo);
+      localStorage.setItem("avance_numero_pastor", inputNumeroPastor.value.trim());
+
       const registro = {
+        numeroModulo: moduloAtual.numero,
         data: inputData.value,
         nome: nomeLimpo,
         modulo: inputModulo.value,
@@ -554,19 +744,151 @@
         horaRegistro: new Date().toISOString()
       };
 
-      localStorage.setItem("avance_nome_obreiro", nomeLimpo);
-
-      const lista = JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
+      const lista = obterChamadas();
       lista.push(registro);
       localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
 
-      avisoChamada.className = "aviso-modal ok";
-      avisoChamada.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo aula...";
+      const textoWhatsApp =
+        "*CHAMADA — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
+        "*Data:* " + formatarDataBR(registro.data) + "\n" +
+        "*Nome:* " + registro.nome + "\n" +
+        "*Módulo:* " + registro.modulo + "\n" +
+        "*Presente:* " + registro.presenca;
 
-      const destino = moduloAtual.arquivo;
+      const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
+
+      avisoChamada.className = "aviso-modal ok";
+      avisoChamada.textContent = "Chamada registrada. Abrindo WhatsApp do Pastor...";
+
+      window.open(urlWa, "_blank", "noopener");
       setTimeout(() => {
-        window.location.href = destino;
-      }, 450);
+        fecharChamada();
+      }, 400);
+    });
+
+    function atualizarVisibilidadeOutroNumero() {
+      if (selectPerfilDestino.value === "outro") {
+        campoOutroNumeroWrap.style.display = "block";
+      } else {
+        campoOutroNumeroWrap.style.display = "none";
+      }
+    }
+
+    function renderizarListaHistorico() {
+      const filtro = filtroModuloHistorico.value;
+      const todas = obterChamadas();
+      const filtradas =
+        filtro === "TODOS"
+          ? todas
+          : todas.filter((item) => String(item.numeroModulo) === String(filtro));
+
+      listaRegistrosHistorico.innerHTML = "";
+      avisoHistorico.className = "aviso-modal";
+      avisoHistorico.textContent = "";
+
+      if (filtradas.length === 0) {
+        listaRegistrosHistorico.innerHTML =
+          '<div class="item-registro">Nenhuma chamada registrada para esta seleção.</div>';
+        return;
+      }
+
+      filtradas.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "item-registro";
+        div.textContent =
+          (idx + 1) +
+          ". [" +
+          formatarDataBR(item.data) +
+          "] " +
+          item.nome +
+          " — " +
+          item.modulo +
+          " | Presente: " +
+          item.presenca;
+        listaRegistrosHistorico.appendChild(div);
+      });
+    }
+
+    function abrirHistorico(filtroInicial) {
+      filtroModuloHistorico.value = filtroInicial || "TODOS";
+
+      const perfilSalvo = localStorage.getItem("avance_perfil_historico") || "pastor";
+      selectPerfilDestino.value = perfilSalvo;
+
+      const outroSalvo = localStorage.getItem("avance_outro_numero_historico") || "";
+      inputOutroNumero.value = outroSalvo;
+
+      atualizarVisibilidadeOutroNumero();
+      renderizarListaHistorico();
+
+      modalHistorico.classList.add("aberto");
+    }
+
+    function fecharHistorico() {
+      modalHistorico.classList.remove("aberto");
+    }
+
+    btnEnviarHistoricoWhatsApp.addEventListener("click", () => {
+      const filtro = filtroModuloHistorico.value;
+      const todas = obterChamadas();
+      const filtradas =
+        filtro === "TODOS"
+          ? todas
+          : todas.filter((item) => String(item.numeroModulo) === String(filtro));
+
+      if (filtradas.length === 0) {
+        avisoHistorico.className = "aviso-modal erro";
+        avisoHistorico.textContent = "Não há registros de chamada para enviar nesta aula.";
+        return;
+      }
+
+      let destinoDigits = "";
+      localStorage.setItem("avance_perfil_historico", selectPerfilDestino.value);
+
+      if (selectPerfilDestino.value === "pastor") {
+        destinoDigits = formatarTelefoneWhatsApp(NUMERO_PASTOR_PADRAO);
+      } else {
+        localStorage.setItem("avance_outro_numero_historico", inputOutroNumero.value.trim());
+        destinoDigits = formatarTelefoneWhatsApp(inputOutroNumero.value);
+        if (!destinoDigits) {
+          avisoHistorico.className = "aviso-modal erro";
+          avisoHistorico.textContent = "Digite o número de WhatsApp do outro destinatário.";
+          return;
+        }
+      }
+
+      const tituloFiltro =
+        filtro === "TODOS"
+          ? "Todas as Aulas (1 a 8)"
+          : filtroModuloHistorico.options[filtroModuloHistorico.selectedIndex].text;
+
+      const linhas = filtradas.map(
+        (r, i) =>
+          (i + 1) +
+          ". *" +
+          r.nome +
+          "* — Data: " +
+          formatarDataBR(r.data) +
+          " — Presente: *" +
+          r.presenca +
+          "*" +
+          (filtro === "TODOS" ? " (" + r.modulo + ")" : "")
+      );
+
+      const mensagemHistorico =
+        "*HISTÓRICO DE CHAMADAS — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
+        "*Seleção:* " +
+        tituloFiltro +
+        "\n" +
+        "*Total de registros:* " +
+        filtradas.length +
+        "\n\n" +
+        linhas.join("\n");
+
+      const url = "https://wa.me/" + destinoDigits + "?text=" + encodeURIComponent(mensagemHistorico);
+      avisoHistorico.className = "aviso-modal ok";
+      avisoHistorico.textContent = "Histórico preparado no WhatsApp.";
+      window.open(url, "_blank", "noopener");
     });
 
     fecharModalBtn.addEventListener("click", fecharChamada);
@@ -575,6 +897,17 @@
       if (e.target === modalEl) fecharChamada();
     });
 
+    btnAbrirHistoricoGeral.addEventListener("click", () => abrirHistorico("TODOS"));
+    fecharHistoricoBtn.addEventListener("click", fecharHistorico);
+    fecharHistoricoRodapeBtn.addEventListener("click", fecharHistorico);
+    modalHistorico.addEventListener("click", (e) => {
+      if (e.target === modalHistorico) fecharHistorico();
+    });
+
+    filtroModuloHistorico.addEventListener("change", renderizarListaHistorico);
+    selectPerfilDestino.addEventListener("change", atualizarVisibilidadeOutroNumero);
+
+    popularFiltroModulos();
     montarGrade();
   </script>
 </body>
