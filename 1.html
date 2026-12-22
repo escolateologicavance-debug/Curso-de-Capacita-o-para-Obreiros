@@ -395,6 +395,68 @@
       margin-top: 4px;
     }
 
+    /* Visualização da Aula na mesma página */
+    #painelAula {
+      display: none;
+      margin-top: 24px;
+      background-color: #ffffff;
+      border: 2px solid #07285c;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(7, 40, 92, 0.08);
+    }
+    #painelAula.ativo {
+      display: block;
+    }
+    .cabecalho-aula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .cabecalho-aula h2 {
+      font-size: 20px;
+      color: #07285c;
+      font-weight: 800;
+    }
+    .btn-voltar-grade {
+      background-color: #07285c;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-voltar-grade:hover {
+      background-color: #0d3d7d;
+    }
+    .conteudo-aula-texto {
+      font-size: 15px;
+      color: #132238;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .conteudo-aula-texto ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .box-diretriz {
+      background-color: #f4f7fb;
+      border-left: 4px solid #d49b1a;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
     footer.rodape-principal {
       background-color: #07285c;
       color: #ffffff;
@@ -431,6 +493,14 @@
       </button>
     </div>
     <div id="gradeTopicos" class="grade-topicos"></div>
+
+    <section id="painelAula" aria-live="polite">
+      <div class="cabecalho-aula">
+        <h2 id="tituloAulaAberta">Aula</h2>
+        <button type="button" id="btnVoltarGrade" class="btn-voltar-grade">Voltar para a Grade</button>
+      </div>
+      <div id="corpoAulaAberta" class="conteudo-aula-texto"></div>
+    </section>
   </main>
 
   <!-- Modal de Chamada Individual -->
@@ -543,55 +613,100 @@
     const modulos = [
       {
         numero: 1,
-        arquivo: "1.html",
         titulo: "Chamado, Vocação e o Coração do Obreiro",
-        resumo: "Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto."
+        resumo: "Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto.",
+        objetivo: "Compreender a diferença entre ocupar uma função ou cargo e responder a um chamado real de Deus, examinando intenções e fidelidade no serviço oculto.",
+        pontos: [
+          "Função ou cargo na estrutura local versus vocação e chamado divino.",
+          "Motivações corretas: servir a Deus e edificar o corpo, longe de vaidade ou posição.",
+          "O valor do chamado oculto, das tarefas discretas e da constância quando ninguém está vendo."
+        ]
       },
       {
         numero: 2,
-        arquivo: "2.html",
         titulo: "Caráter Cristão, Integridade e Vida Devocional",
-        resumo: "Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes."
+        resumo: "Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes.",
+        objetivo: "Firmar o serviço cristão sobre um caráter íntegro e uma vida devocional constante que se mantém firme dentro de casa, no trabalho e nas redes sociais.",
+        pontos: [
+          "O caráter como fundamento indispensável para sustentar qualquer responsabilidade ministerial.",
+          "Disciplinas espirituais práticas: leitura bíblica diária, oração, jejum e arrependimento sincero.",
+          "Coerência de testemunho no lar, no ambiente profissional e na postura pública/digital."
+        ]
       },
       {
         numero: 3,
-        arquivo: "3.html",
         titulo: "Fidelidade às Escrituras e Manuseio Correto da Palavra",
-        resumo: "Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral."
+        resumo: "Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral.",
+        objetivo: "Lidar com a Palavra de Deus com reverência, clareza e fidelidade doutrinária, comunicando com boa didática e respeito às pessoas.",
+        pontos: [
+          "Interpretação bíblica respeitando o contexto histórico, literário e o sentido do texto.",
+          "Guarda da sã doutrina sem achismos, sensacionalismo ou distorções.",
+          "Clareza na comunicação, boa dicção, postura respeitosa e zero tolerância a constrangimentos ou assédio moral."
+        ]
       },
       {
         numero: 4,
-        arquivo: "4.html",
         titulo: "Ética Ministerial, Confidencialidade e Limites Saudáveis",
-        resumo: "Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão."
+        resumo: "Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão.",
+        objetivo: "Praticar ética cristã, guardar confidências com lealdade e manter limites saudáveis para proteger a unidade da igreja.",
+        pontos: [
+          "Sigilo e confidencialidade sobre relatos, aconselhamentos e situações sensíveis da membresia.",
+          "Limites saudáveis nas relações, nas finanças e no envolvimento emocional.",
+          "Rejeição firme à murmuração, fofoca, comentários paralelos e atitudes que geram divisão."
+        ]
       },
       {
         numero: 5,
-        arquivo: "5.html",
         titulo: "Maturidade Emocional, Equilíbrio na Rotina e Gestão de Crises",
-        resumo: "Equilíbrio nas fases do dia a dia, prevenção à exaustão e apoio em momentos de dor ou conflito."
+        resumo: "Equilíbrio nas fases do dia a dia, prevenção à exaustão e apoio em momentos de dor ou conflito.",
+        objetivo: "Desenvolver equilíbrio emocional na rotina e prudência diante de crises, prevenindo desgaste excessivo e servindo com serenidade.",
+        pontos: [
+          "Estabilidade emocional em meio às pressões e oscilações da rotina diária.",
+          "Prevenção à exaustão física, mental e espiritual por meio de descanso e mordomia do tempo.",
+          "Postura sóbria, calma e bíblica em momentos de crise, luto ou conflito."
+        ]
       },
       {
         numero: 6,
-        arquivo: "6.html",
         titulo: "Submissão, Unidade, Comunhão e Trabalho em Equipe",
-        resumo: "Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios."
+        resumo: "Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios.",
+        objetivo: "Fortalecer a unidade e o trabalho em equipe por meio da submissão cristã, respeito à ordem e comunicação transparente.",
+        pontos: [
+          "Comunhão sincera e espírito de cooperação entre obreiros e departamentos.",
+          "Respeito à hierarquia bíblica e à liderança constituída (Pastor e Superintendente Local).",
+          "Diálogo franco, respeitoso e construtivo para alinhar rotas sem resistência oculta."
+        ]
       },
       {
         numero: 7,
-        arquivo: "7.html",
         titulo: "Acolhimento, Cuidado Pastoral e Serviço Prático",
-        resumo: "Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples."
+        resumo: "Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples.",
+        objetivo: "Cultivar hospitalidade genuína, cuidado próximo com os novos na fé e excelência no serviço prático cotidiano.",
+        pontos: [
+          "Recepção acolhedora e respeitosa de visitantes e novos convertidos.",
+          "Acompanhamento, atenção e oração por aqueles que precisam de cuidado pastoral.",
+          "Zelo e capricho na organização, ordem e tarefas práticas da casa de Deus."
+        ]
       },
       {
         numero: 8,
-        arquivo: "8.html",
         titulo: "Visão de Avanço, Perseverança e Frutificação",
-        resumo: "Crescimento em maturidade e constância, superação de provas e formação de novos servos."
+        resumo: "Crescimento em maturidade e constância, superação de provas e formação de novos servos.",
+        objetivo: "Manter firmeza e visão de avanço a longo prazo, perseverando nas provas e preparando novos obreiros com o mesmo padrão.",
+        pontos: [
+          "Constância e maturidade progressiva ao longo da caminhada cristã e ministerial.",
+          "Perseverança firme diante de provas, lutas e demoras no processo.",
+          "Discipulado e formação de novos servos comprometidos com a Palavra e o serviço."
+        ]
       }
     ];
 
     const gradeEl = document.getElementById("gradeTopicos");
+    const painelAula = document.getElementById("painelAula");
+    const tituloAulaAberta = document.getElementById("tituloAulaAberta");
+    const corpoAulaAberta = document.getElementById("corpoAulaAberta");
+    const btnVoltarGrade = document.getElementById("btnVoltarGrade");
+
     const modalEl = document.getElementById("modalChamada");
     const fecharModalBtn = document.getElementById("fecharModal");
     const cancelarModalBtn = document.getElementById("cancelarModal");
@@ -644,6 +759,25 @@
       });
     }
 
+    function abrirAulaNaPagina(mod) {
+      tituloAulaAberta.textContent = "Tópico " + mod.numero + " (2 horas) — " + mod.titulo;
+      const itensHtml = mod.pontos.map((p) => "<li>" + p + "</li>").join("");
+      corpoAulaAberta.innerHTML =
+        '<div class="box-diretriz"><strong>Resumo:</strong> ' + mod.resumo + "</div>" +
+        "<p><strong>Objetivo da aula:</strong> " + mod.objetivo + "</p>" +
+        "<p><strong>Conteúdo essencial (2 horas):</strong></p>" +
+        "<ul>" + itensHtml + "</ul>" +
+        '<div class="box-diretriz"><strong>Orientação:</strong> Os dias de realização desta aula seguem a programação definida pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.</div>';
+
+      painelAula.classList.add("ativo");
+      painelAula.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    btnVoltarGrade.addEventListener("click", () => {
+      painelAula.classList.remove("ativo");
+      gradeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     function montarGrade() {
       modulos.forEach((mod) => {
         const card = document.createElement("article");
@@ -655,18 +789,18 @@
               '<span class="badge-aula">Tópico ' + mod.numero + "</span>" +
               '<span class="badge-horas">2 horas</span>' +
             "</div>" +
-            '<a class="link-topico" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">' +
+            '<a class="link-topico" href="#topico-' + mod.numero + '" data-indice="' + mod.numero + '">' +
               mod.numero + ". " + mod.titulo +
             "</a>" +
             '<p class="descricao-topico">' + mod.resumo + "</p>" +
           "</div>" +
           '<div class="rodape-card">' +
-            '<a class="btn-abrir-aula" href="' + mod.arquivo + '" data-indice="' + mod.numero + '">Iniciar Aula</a>' +
+            '<button type="button" class="btn-abrir-aula" data-indice="' + mod.numero + '">Iniciar Aula</button>' +
             '<button type="button" class="btn-hist-modulo" data-hist="' + mod.numero + '">Histórico da Aula</button>' +
           "</div>";
 
-        card.querySelectorAll("a[data-indice]").forEach((link) => {
-          link.addEventListener("click", (e) => {
+        card.querySelectorAll("[data-indice]").forEach((gatilho) => {
+          gatilho.addEventListener("click", (e) => {
             e.preventDefault();
             abrirChamada(mod);
           });
@@ -709,7 +843,6 @@
 
     function fecharChamada() {
       modalEl.classList.remove("aberto");
-      moduloAtual = null;
     }
 
     formChamada.addEventListener("submit", (e) => {
@@ -758,12 +891,15 @@
       const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
 
       avisoChamada.className = "aviso-modal ok";
-      avisoChamada.textContent = "Chamada registrada. Abrindo WhatsApp do Pastor...";
+      avisoChamada.textContent = "Chamada registrada. Abrindo aula...";
 
       window.open(urlWa, "_blank", "noopener");
+
+      const modParaAbrir = moduloAtual;
       setTimeout(() => {
         fecharChamada();
-      }, 400);
+        abrirAulaNaPagina(modParaAbrir);
+      }, 350);
     });
 
     function atualizarVisibilidadeOutroNumero() {
