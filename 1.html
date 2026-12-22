@@ -39,39 +39,39 @@
       margin-bottom: 14px;
     }
     .topo-marca img {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 10px;
       object-fit: cover;
       border: 2px solid #f0be3c;
       background-color: #ffffff;
     }
     .topo-selo {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: #ffd35a;
+      color: #ffffff;
     }
     h1 {
-      font-size: 24px;
-      line-height: 1.25;
-      margin-bottom: 10px;
+      font-size: 26px;
+      line-height: 1.22;
+      margin-bottom: 12px;
       font-weight: 800;
     }
     .boas-vindas {
       font-size: 15px;
-      color: #e8effa;
-      margin-bottom: 14px;
+      color: #eef4fc;
+      margin-bottom: 16px;
     }
     .aviso-carga {
       background-color: #ffffff;
       color: #132238;
       border-left: 5px solid #d49b1a;
-      border-radius: 6px;
-      padding: 12px 14px;
+      border-radius: 8px;
+      padding: 14px 16px;
       font-size: 14px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
     .aviso-carga strong {
       color: #07285c;
@@ -217,6 +217,115 @@
       background-color: #eaf1fb;
     }
 
+    /* Painel da Aula na mesma página */
+    #painelAula {
+      display: none;
+      margin-top: 24px;
+      background-color: #ffffff;
+      border: 2px solid #07285c;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(7, 40, 92, 0.1);
+    }
+    #painelAula.ativo {
+      display: block;
+    }
+    .cabecalho-aula-repetido {
+      background: linear-gradient(135deg, #06214c 0%, #0d3d7d 100%);
+      color: #ffffff;
+      padding: 18px;
+      border-bottom: 4px solid #d49b1a;
+    }
+    .cabecalho-aula-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cabecalho-aula-marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cabecalho-aula-marca img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 2px solid #f0be3c;
+      background-color: #ffffff;
+    }
+    .cabecalho-aula-marca span {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ffd35a;
+    }
+    .cabecalho-aula-repetido h2 {
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .cabecalho-aula-sub {
+      font-size: 13px;
+      color: #e8effa;
+    }
+    .corpo-aula-container {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .conteudo-aula-texto {
+      font-size: 15px;
+      color: #132238;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .conteudo-aula-texto ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .box-diretriz {
+      background-color: #f4f7fb;
+      border-left: 4px solid #d49b1a;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .box-chamada-aula {
+      border: 2px solid #0d3d7d;
+      border-radius: 8px;
+      padding: 16px;
+      background-color: #f8fafc;
+    }
+    .box-chamada-aula h3 {
+      font-size: 17px;
+      color: #07285c;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .btn-voltar-grade {
+      background-color: #ffffff;
+      color: #07285c;
+      border: 2px solid #ffffff;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-voltar-grade:hover {
+      background-color: #eaf1fb;
+    }
+
     /* Modais */
     .modal-fundo {
       display: none;
@@ -312,7 +421,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
     .btn-confirmar {
       flex: 1;
@@ -387,74 +496,12 @@
       border-radius: 6px;
       padding: 8px 10px;
       font-size: 13px;
-      background-color: #f8fafc;
+      background-color: #ffffff;
     }
     .dica-numero {
       font-size: 12px;
       color: #475569;
       margin-top: 4px;
-    }
-
-    /* Visualização da Aula na mesma página */
-    #painelAula {
-      display: none;
-      margin-top: 24px;
-      background-color: #ffffff;
-      border: 2px solid #07285c;
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(7, 40, 92, 0.08);
-    }
-    #painelAula.ativo {
-      display: block;
-    }
-    .cabecalho-aula {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-    .cabecalho-aula h2 {
-      font-size: 20px;
-      color: #07285c;
-      font-weight: 800;
-    }
-    .btn-voltar-grade {
-      background-color: #07285c;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-voltar-grade:hover {
-      background-color: #0d3d7d;
-    }
-    .conteudo-aula-texto {
-      font-size: 15px;
-      color: #132238;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .conteudo-aula-texto ul {
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .box-diretriz {
-      background-color: #f4f7fb;
-      border-left: 4px solid #d49b1a;
-      padding: 12px 14px;
-      border-radius: 6px;
-      font-size: 14px;
     }
 
     footer.rodape-principal {
@@ -469,10 +516,10 @@
   </style>
 </head>
 <body>
-  <header class="topo">
+  <header class="topo" id="cabecalhoPrincipal">
     <div class="topo-interno">
       <div class="topo-marca">
-        <img src="logo-192.png" alt="Logo AVANCE" />
+        <img src="logo-192.png" alt="Logo AVANCE — Capacitação para Obreiros" />
         <span class="topo-selo">AVANCE — Ultrapassando Limites!</span>
       </div>
       <h1>Curso de Capacitação para Obreiros</h1>
@@ -494,72 +541,80 @@
     </div>
     <div id="gradeTopicos" class="grade-topicos"></div>
 
+    <!-- Painel da Aula com Cabeçalho Repetido e Chamada Presencial da Aula -->
     <section id="painelAula" aria-live="polite">
-      <div class="cabecalho-aula">
+      <div class="cabecalho-aula-repetido">
+        <div class="cabecalho-aula-topo">
+          <div class="cabecalho-aula-marca">
+            <img src="logo-192.png" alt="Logo AVANCE" />
+            <span>AVANCE — Capacitação para Obreiros (16h)</span>
+          </div>
+          <button type="button" id="btnVoltarGrade" class="btn-voltar-grade">Voltar para a Grade</button>
+        </div>
         <h2 id="tituloAulaAberta">Aula</h2>
-        <button type="button" id="btnVoltarGrade" class="btn-voltar-grade">Voltar para a Grade</button>
+        <p class="cabecalho-aula-sub">
+          Carga horária do tópico: 2 horas — Dias definidos pelo Pastor e/ou Superintendente Local.
+        </p>
       </div>
-      <div id="corpoAulaAberta" class="conteudo-aula-texto"></div>
+
+      <div class="corpo-aula-container">
+        <div id="corpoAulaAberta" class="conteudo-aula-texto"></div>
+
+        <div class="box-chamada-aula">
+          <h3 id="tituloChamadaAula">Chamada Presencial desta Aula</h3>
+          <form id="formChamadaAula">
+            <div class="grupo-campo">
+              <label class="rotulo" for="aulaData">Data</label>
+              <input type="date" id="aulaData" name="data" required />
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="aulaNome">Nome do Cursando</label>
+              <input type="text" id="aulaNome" name="nome" placeholder="Nome completo" required />
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="aulaModulo">Número e Nome do Módulo</label>
+              <input type="text" id="aulaModulo" name="modulo" readonly />
+            </div>
+
+            <div class="grupo-campo">
+              <span class="rotulo">Presente</span>
+              <div class="lista-presenca">
+                <label class="item-presenca">
+                  <input type="radio" name="presencaAula" value="Sim" required />
+                  <span>Sim ( )</span>
+                </label>
+                <label class="item-presenca">
+                  <input type="radio" name="presencaAula" value="Não" />
+                  <span>Não ( )</span>
+                </label>
+                <label class="item-presenca">
+                  <input type="radio" name="presencaAula" value="Justificado" />
+                  <span>Justificado ( )</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="aulaNumeroPastor">WhatsApp do Pastor</label>
+              <input type="tel" id="aulaNumeroPastor" value="66 8433-2781" />
+              <div class="dica-numero">Padrão do Pastor: 66 8433-2781.</div>
+            </div>
+
+            <div class="botoes-chamada">
+              <button type="submit" class="btn-confirmar">Registrar e Enviar ao Pastor</button>
+              <button type="button" id="btnAbrirHistoricoDestAula" class="btn-whatsapp">
+                Enviar Histórico desta Aula (Outro Número / Pastor)
+              </button>
+            </div>
+
+            <div id="avisoChamadaAula" class="aviso-modal"></div>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
-
-  <!-- Modal de Chamada Individual -->
-  <div id="modalChamada" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
-    <div class="modal-janela">
-      <div class="modal-cabecalho">
-        <h2 id="tituloModal">Chamada de Início de Aula</h2>
-        <button type="button" id="fecharModal" class="btn-x" aria-label="Fechar">✕</button>
-      </div>
-
-      <form id="formChamada">
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputData">Data</label>
-          <input type="date" id="inputData" name="data" required />
-        </div>
-
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputNome">Nome</label>
-          <input type="text" id="inputNome" name="nome" placeholder="Nome completo" required />
-        </div>
-
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputModulo">Número e Nome do Módulo</label>
-          <input type="text" id="inputModulo" name="modulo" readonly />
-        </div>
-
-        <div class="grupo-campo">
-          <span class="rotulo">Presente</span>
-          <div class="lista-presenca">
-            <label class="item-presenca">
-              <input type="radio" name="presenca" value="Sim" required />
-              <span>Sim ( )</span>
-            </label>
-            <label class="item-presenca">
-              <input type="radio" name="presenca" value="Não" />
-              <span>Não ( )</span>
-            </label>
-            <label class="item-presenca">
-              <input type="radio" name="presenca" value="Justificado" />
-              <span>Justificado ( )</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputNumeroPastor">WhatsApp do Pastor</label>
-          <input type="tel" id="inputNumeroPastor" value="66 8433-2781" />
-          <div class="dica-numero">Padrão do Pastor: 66 8433-2781 (envia para o WhatsApp ao confirmar).</div>
-        </div>
-
-        <div class="botoes-chamada">
-          <button type="submit" class="btn-confirmar">Registrar e Enviar ao Pastor</button>
-          <button type="button" id="cancelarModal" class="btn-cancelar">Cancelar</button>
-        </div>
-
-        <div id="avisoChamada" class="aviso-modal"></div>
-      </form>
-    </div>
-  </div>
 
   <!-- Modal de Histórico e Envio para Outro Número -->
   <div id="modalHistorico" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloHistorico">
@@ -707,15 +762,14 @@
     const corpoAulaAberta = document.getElementById("corpoAulaAberta");
     const btnVoltarGrade = document.getElementById("btnVoltarGrade");
 
-    const modalEl = document.getElementById("modalChamada");
-    const fecharModalBtn = document.getElementById("fecharModal");
-    const cancelarModalBtn = document.getElementById("cancelarModal");
-    const formChamada = document.getElementById("formChamada");
-    const inputData = document.getElementById("inputData");
-    const inputNome = document.getElementById("inputNome");
-    const inputModulo = document.getElementById("inputModulo");
-    const inputNumeroPastor = document.getElementById("inputNumeroPastor");
-    const avisoChamada = document.getElementById("avisoChamada");
+    const tituloChamadaAula = document.getElementById("tituloChamadaAula");
+    const formChamadaAula = document.getElementById("formChamadaAula");
+    const aulaData = document.getElementById("aulaData");
+    const aulaNome = document.getElementById("aulaNome");
+    const aulaModulo = document.getElementById("aulaModulo");
+    const aulaNumeroPastor = document.getElementById("aulaNumeroPastor");
+    const avisoChamadaAula = document.getElementById("avisoChamadaAula");
+    const btnAbrirHistoricoDestAula = document.getElementById("btnAbrirHistoricoDestAula");
 
     const modalHistorico = document.getElementById("modalHistorico");
     const btnAbrirHistoricoGeral = document.getElementById("btnAbrirHistoricoGeral");
@@ -729,7 +783,7 @@
     const btnEnviarHistoricoWhatsApp = document.getElementById("btnEnviarHistoricoWhatsApp");
     const avisoHistorico = document.getElementById("avisoHistorico");
 
-    let moduloAtual = null;
+    let aulaAtual = null;
 
     function formatarTelefoneWhatsApp(valor) {
       let digitos = (valor || "").replace(/\D/g, "");
@@ -754,13 +808,38 @@
       modulos.forEach((m) => {
         const opt = document.createElement("option");
         opt.value = String(m.numero);
-        opt.textContent = "Módulo " + m.numero + " — " + m.titulo;
+        opt.textContent = "Aula " + m.numero + " — " + m.titulo;
         filtroModuloHistorico.appendChild(opt);
       });
     }
 
+    function prepararChamadaDaAula(mod) {
+      aulaAtual = mod;
+      tituloChamadaAula.textContent = "Chamada Presencial — Aula " + mod.numero + " (" + mod.titulo + ")";
+      aulaModulo.value = "Módulo " + mod.numero + " — " + mod.titulo;
+
+      const hoje = new Date();
+      const yyyy = hoje.getFullYear();
+      const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+      const dd = String(hoje.getDate()).padStart(2, "0");
+      aulaData.value = yyyy + "-" + mm + "-" + dd;
+
+      const ultimoNome = localStorage.getItem("avance_nome_obreiro");
+      aulaNome.value = ultimoNome ? ultimoNome : "";
+
+      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
+      aulaNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
+
+      formChamadaAula.querySelectorAll('input[name="presencaAula"]').forEach((r) => {
+        r.checked = false;
+      });
+
+      avisoChamadaAula.className = "aviso-modal";
+      avisoChamadaAula.textContent = "";
+    }
+
     function abrirAulaNaPagina(mod) {
-      tituloAulaAberta.textContent = "Tópico " + mod.numero + " (2 horas) — " + mod.titulo;
+      tituloAulaAberta.textContent = "Aula " + mod.numero + " — " + mod.titulo;
       const itensHtml = mod.pontos.map((p) => "<li>" + p + "</li>").join("");
       corpoAulaAberta.innerHTML =
         '<div class="box-diretriz"><strong>Resumo:</strong> ' + mod.resumo + "</div>" +
@@ -769,6 +848,7 @@
         "<ul>" + itensHtml + "</ul>" +
         '<div class="box-diretriz"><strong>Orientação:</strong> Os dias de realização desta aula seguem a programação definida pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.</div>';
 
+      prepararChamadaDaAula(mod);
       painelAula.classList.add("ativo");
       painelAula.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -789,20 +869,20 @@
               '<span class="badge-aula">Tópico ' + mod.numero + "</span>" +
               '<span class="badge-horas">2 horas</span>' +
             "</div>" +
-            '<a class="link-topico" href="#topico-' + mod.numero + '" data-indice="' + mod.numero + '">' +
+            '<a class="link-topico" href="#aula-' + mod.numero + '" data-aula="' + mod.numero + '">' +
               mod.numero + ". " + mod.titulo +
             "</a>" +
             '<p class="descricao-topico">' + mod.resumo + "</p>" +
           "</div>" +
           '<div class="rodape-card">' +
-            '<button type="button" class="btn-abrir-aula" data-indice="' + mod.numero + '">Iniciar Aula</button>' +
+            '<button type="button" class="btn-abrir-aula" data-aula="' + mod.numero + '">Iniciar Aula</button>' +
             '<button type="button" class="btn-hist-modulo" data-hist="' + mod.numero + '">Histórico da Aula</button>' +
           "</div>";
 
-        card.querySelectorAll("[data-indice]").forEach((gatilho) => {
+        card.querySelectorAll("[data-aula]").forEach((gatilho) => {
           gatilho.addEventListener("click", (e) => {
             e.preventDefault();
-            abrirChamada(mod);
+            abrirAulaNaPagina(mod);
           });
         });
 
@@ -814,65 +894,34 @@
       });
     }
 
-    function abrirChamada(mod) {
-      moduloAtual = mod;
-      inputModulo.value = "Módulo " + mod.numero + " — " + mod.titulo;
-
-      const hoje = new Date();
-      const yyyy = hoje.getFullYear();
-      const mm = String(hoje.getMonth() + 1).padStart(2, "0");
-      const dd = String(hoje.getDate()).padStart(2, "0");
-      inputData.value = yyyy + "-" + mm + "-" + dd;
-
-      const ultimoNome = localStorage.getItem("avance_nome_obreiro");
-      inputNome.value = ultimoNome ? ultimoNome : "";
-
-      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
-      inputNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
-
-      formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
-        r.checked = false;
-      });
-
-      avisoChamada.className = "aviso-modal";
-      avisoChamada.textContent = "";
-
-      modalEl.classList.add("aberto");
-      inputNome.focus();
-    }
-
-    function fecharChamada() {
-      modalEl.classList.remove("aberto");
-    }
-
-    formChamada.addEventListener("submit", (e) => {
+    formChamadaAula.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!moduloAtual) return;
+      if (!aulaAtual) return;
 
-      const marcada = formChamada.querySelector('input[name="presenca"]:checked');
-      const nomeLimpo = inputNome.value.trim();
-      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroPastor.value);
+      const marcada = formChamadaAula.querySelector('input[name="presencaAula"]:checked');
+      const nomeLimpo = aulaNome.value.trim();
+      const fonePastorLimpo = formatarTelefoneWhatsApp(aulaNumeroPastor.value);
 
-      if (!inputData.value || !nomeLimpo || !marcada) {
-        avisoChamada.className = "aviso-modal erro";
-        avisoChamada.textContent = "Preencha Data, Nome e marque Sim, Não ou Justificado.";
+      if (!aulaData.value || !nomeLimpo || !marcada) {
+        avisoChamadaAula.className = "aviso-modal erro";
+        avisoChamadaAula.textContent = "Preencha Data, Nome do Cursando e marque Sim, Não ou Justificado.";
         return;
       }
 
       if (!fonePastorLimpo) {
-        avisoChamada.className = "aviso-modal erro";
-        avisoChamada.textContent = "Informe um número válido para o Pastor.";
+        avisoChamadaAula.className = "aviso-modal erro";
+        avisoChamadaAula.textContent = "Informe um número válido para o Pastor.";
         return;
       }
 
       localStorage.setItem("avance_nome_obreiro", nomeLimpo);
-      localStorage.setItem("avance_numero_pastor", inputNumeroPastor.value.trim());
+      localStorage.setItem("avance_numero_pastor", aulaNumeroPastor.value.trim());
 
       const registro = {
-        numeroModulo: moduloAtual.numero,
-        data: inputData.value,
+        numeroModulo: aulaAtual.numero,
+        data: aulaData.value,
         nome: nomeLimpo,
-        modulo: inputModulo.value,
+        modulo: aulaModulo.value,
         presenca: marcada.value,
         horaRegistro: new Date().toISOString()
       };
@@ -882,7 +931,7 @@
       localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
 
       const textoWhatsApp =
-        "*CHAMADA — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
+        "*CHAMADA PRESENCIAL — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
         "*Data:* " + formatarDataBR(registro.data) + "\n" +
         "*Nome:* " + registro.nome + "\n" +
         "*Módulo:* " + registro.modulo + "\n" +
@@ -890,16 +939,14 @@
 
       const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
 
-      avisoChamada.className = "aviso-modal ok";
-      avisoChamada.textContent = "Chamada registrada. Abrindo aula...";
+      avisoChamadaAula.className = "aviso-modal ok";
+      avisoChamadaAula.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo WhatsApp do Pastor...";
 
       window.open(urlWa, "_blank", "noopener");
+    });
 
-      const modParaAbrir = moduloAtual;
-      setTimeout(() => {
-        fecharChamada();
-        abrirAulaNaPagina(modParaAbrir);
-      }, 350);
+    btnAbrirHistoricoDestAula.addEventListener("click", () => {
+      abrirHistorico(aulaAtual ? String(aulaAtual.numero) : "TODOS");
     });
 
     function atualizarVisibilidadeOutroNumero() {
@@ -924,7 +971,7 @@
 
       if (filtradas.length === 0) {
         listaRegistrosHistorico.innerHTML =
-          '<div class="item-registro">Nenhuma chamada registrada para esta seleção.</div>';
+          '<div class="item-registro">Nenhuma chamada registrada para esta aula.</div>';
         return;
       }
 
@@ -1025,12 +1072,6 @@
       avisoHistorico.className = "aviso-modal ok";
       avisoHistorico.textContent = "Histórico preparado no WhatsApp.";
       window.open(url, "_blank", "noopener");
-    });
-
-    fecharModalBtn.addEventListener("click", fecharChamada);
-    cancelarModalBtn.addEventListener("click", fecharChamada);
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) fecharChamada();
     });
 
     btnAbrirHistoricoGeral.addEventListener("click", () => abrirHistorico("TODOS"));
