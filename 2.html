@@ -551,15 +551,15 @@
         </div>
 
         <div class="grupo-campo">
-          <label class="rotulo" for="inputNumeroPastorAula1">WhatsApp do Pastor</label>
-          <input type="tel" id="inputNumeroPastorAula1" value="66 8433-2781" />
-          <div class="dica-numero">Padrão do Pastor: 66 8433-2781.</div>
+          <label class="rotulo" for="inputNumeroDestinoAula1">WhatsApp de Destino (preencher)</label>
+          <input type="tel" id="inputNumeroDestinoAula1" placeholder="Ex.: 66 99999-9999" required />
+          <div class="dica-numero">Sem número fixo no arquivo: digite o WhatsApp do pastor ou liderança local (salvo só neste aparelho).</div>
         </div>
 
         <div class="botoes-acao">
-          <button type="submit" class="btn-confirmar">Registrar e Enviar ao Pastor</button>
+          <button type="submit" class="btn-confirmar">Registrar e Enviar no WhatsApp</button>
           <button type="button" id="btnAbrirHistoricoAula1" class="btn-whatsapp">
-            Histórico da Aula 1 / Outro Número
+            Histórico da Aula 1 / Destino
           </button>
         </div>
 
@@ -568,7 +568,7 @@
     </section>
   </main>
 
-  <!-- Modal de Histórico da Aula 1 e Envio para Outro Número -->
+  <!-- Modal de Histórico da Aula 1 e Envio Manual -->
   <div id="modalHistoricoAula1" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModalHist1">
     <div class="modal-janela">
       <div class="modal-cabecalho">
@@ -577,16 +577,8 @@
       </div>
 
       <div class="grupo-campo">
-        <label class="rotulo" for="selectDestinoHist1">Destinatário do Histórico da Aula 1</label>
-        <select id="selectDestinoHist1">
-          <option value="pastor">Pastor (66 8433-2781)</option>
-          <option value="outro">Outro número (Superintendente / Secretaria / Liderança)</option>
-        </select>
-      </div>
-
-      <div class="grupo-campo" id="wrapOutroNumeroHist1" style="display: none;">
-        <label class="rotulo" for="inputOutroNumeroHist1">Número WhatsApp de Destino</label>
-        <input type="tel" id="inputOutroNumeroHist1" placeholder="Ex.: 66 99999-9999" />
+        <label class="rotulo" for="inputNumeroHistAula1">WhatsApp de Destino do Histórico</label>
+        <input type="tel" id="inputNumeroHistAula1" placeholder="Ex.: 66 99999-9999" />
         <div class="dica-numero">Fica salvo no aparelho para os próximos envios do histórico.</div>
       </div>
 
@@ -610,22 +602,20 @@
   <script>
     const NUMERO_MODULO_AULA = 1;
     const TITULO_MODULO_AULA = "Módulo 1 — Chamado, Vocação e o Coração do Obreiro";
-    const NUMERO_PASTOR_PADRAO = "66 8433-2781";
+    const CHAVE_NUMERO_DESTINO = "avance_numero_destino_padrao";
 
     const formChamadaAula1 = document.getElementById("formChamadaAula1");
     const inputDataAula1 = document.getElementById("inputDataAula1");
     const inputNomeAula1 = document.getElementById("inputNomeAula1");
     const inputModuloAula1 = document.getElementById("inputModuloAula1");
-    const inputNumeroPastorAula1 = document.getElementById("inputNumeroPastorAula1");
+    const inputNumeroDestinoAula1 = document.getElementById("inputNumeroDestinoAula1");
     const avisoChamadaAula1 = document.getElementById("avisoChamadaAula1");
 
     const btnAbrirHistoricoAula1 = document.getElementById("btnAbrirHistoricoAula1");
     const modalHistoricoAula1 = document.getElementById("modalHistoricoAula1");
     const fecharModalHist1 = document.getElementById("fecharModalHist1");
     const fecharModalHist1Rodape = document.getElementById("fecharModalHist1Rodape");
-    const selectDestinoHist1 = document.getElementById("selectDestinoHist1");
-    const wrapOutroNumeroHist1 = document.getElementById("wrapOutroNumeroHist1");
-    const inputOutroNumeroHist1 = document.getElementById("inputOutroNumeroHist1");
+    const inputNumeroHistAula1 = document.getElementById("inputNumeroHistAula1");
     const listaRegistrosAula1 = document.getElementById("listaRegistrosAula1");
     const btnEnviarHistoricoAula1 = document.getElementById("btnEnviarHistoricoAula1");
     const avisoHistoricoAula1 = document.getElementById("avisoHistoricoAula1");
@@ -657,6 +647,21 @@
       );
     }
 
+    function obterNumeroSalvo() {
+      return (
+        localStorage.getItem(CHAVE_NUMERO_DESTINO) ||
+        localStorage.getItem("avance_outro_numero_historico") ||
+        ""
+      );
+    }
+
+    function salvarNumeroDestino(valor) {
+      const limpo = (valor || "").trim();
+      if (!limpo) return;
+      localStorage.setItem(CHAVE_NUMERO_DESTINO, limpo);
+      localStorage.setItem("avance_outro_numero_historico", limpo);
+    }
+
     function inicializarCamposAula1() {
       const hoje = new Date();
       const yyyy = hoje.getFullYear();
@@ -667,9 +672,7 @@
       const ultimoNome = localStorage.getItem("avance_nome_obreiro");
       if (ultimoNome) inputNomeAula1.value = ultimoNome;
 
-      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
-      inputNumeroPastorAula1.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
-
+      inputNumeroDestinoAula1.value = obterNumeroSalvo();
       inputModuloAula1.value = TITULO_MODULO_AULA;
     }
 
@@ -678,7 +681,8 @@
 
       const marcada = formChamadaAula1.querySelector('input[name="presencaAula1"]:checked');
       const nomeLimpo = inputNomeAula1.value.trim();
-      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroPastorAula1.value);
+      const numeroDigitado = inputNumeroDestinoAula1.value.trim();
+      const foneDestinoLimpo = formatarTelefoneWhatsApp(numeroDigitado);
 
       if (!inputDataAula1.value || !nomeLimpo || !marcada) {
         avisoChamadaAula1.className = "aviso-status erro";
@@ -686,14 +690,14 @@
         return;
       }
 
-      if (!fonePastorLimpo) {
+      if (!foneDestinoLimpo) {
         avisoChamadaAula1.className = "aviso-status erro";
-        avisoChamadaAula1.textContent = "Informe um número válido para o Pastor.";
+        avisoChamadaAula1.textContent = "Digite o número de WhatsApp de destino (com DDD).";
         return;
       }
 
       localStorage.setItem("avance_nome_obreiro", nomeLimpo);
-      localStorage.setItem("avance_numero_pastor", inputNumeroPastorAula1.value.trim());
+      salvarNumeroDestino(numeroDigitado);
 
       const registro = {
         numeroModulo: NUMERO_MODULO_AULA,
@@ -715,17 +719,13 @@
         "*Módulo:* " + registro.modulo + "\n" +
         "*Presente:* " + registro.presenca;
 
-      const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
+      const urlWa = "https://wa.me/" + foneDestinoLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
 
       avisoChamadaAula1.className = "aviso-status ok";
-      avisoChamadaAula1.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo WhatsApp do Pastor...";
+      avisoChamadaAula1.textContent = "Chamada registrada (" + registro.presenca + "). Abrindo WhatsApp...";
 
       window.open(urlWa, "_blank", "noopener");
     });
-
-    function atualizarOutroNumeroHist1() {
-      wrapOutroNumeroHist1.style.display = selectDestinoHist1.value === "outro" ? "block" : "none";
-    }
 
     function renderizarListaAula1() {
       const registros = obterChamadasAula1();
@@ -755,13 +755,7 @@
     }
 
     function abrirHistoricoAula1() {
-      const perfilSalvo = localStorage.getItem("avance_perfil_historico") || "pastor";
-      selectDestinoHist1.value = perfilSalvo;
-
-      const outroSalvo = localStorage.getItem("avance_outro_numero_historico") || "";
-      inputOutroNumeroHist1.value = outroSalvo;
-
-      atualizarOutroNumeroHist1();
+      inputNumeroHistAula1.value = obterNumeroSalvo();
       renderizarListaAula1();
       modalHistoricoAula1.classList.add("aberto");
     }
@@ -778,20 +772,15 @@
         return;
       }
 
-      let destinoDigits = "";
-      localStorage.setItem("avance_perfil_historico", selectDestinoHist1.value);
-
-      if (selectDestinoHist1.value === "pastor") {
-        destinoDigits = formatarTelefoneWhatsApp(NUMERO_PASTOR_PADRAO);
-      } else {
-        localStorage.setItem("avance_outro_numero_historico", inputOutroNumeroHist1.value.trim());
-        destinoDigits = formatarTelefoneWhatsApp(inputOutroNumeroHist1.value);
-        if (!destinoDigits) {
-          avisoHistoricoAula1.className = "aviso-status erro";
-          avisoHistoricoAula1.textContent = "Digite o número de WhatsApp do outro destinatário.";
-          return;
-        }
+      const numeroDigitado = inputNumeroHistAula1.value.trim();
+      const destinoDigits = formatarTelefoneWhatsApp(numeroDigitado);
+      if (!destinoDigits) {
+        avisoHistoricoAula1.className = "aviso-status erro";
+        avisoHistoricoAula1.textContent = "Digite o número de WhatsApp de destino (com DDD).";
+        return;
       }
+
+      salvarNumeroDestino(numeroDigitado);
 
       const linhas = registros.map(
         (r, i) =>
@@ -827,7 +816,6 @@
     modalHistoricoAula1.addEventListener("click", (e) => {
       if (e.target === modalHistoricoAula1) fecharHistoricoAula1();
     });
-    selectDestinoHist1.addEventListener("change", atualizarOutroNumeroHist1);
 
     inicializarCamposAula1();
   </script>
