@@ -418,7 +418,7 @@
         Seja muito bem-vindo ao <strong>Curso de Capacitação para Obreiros</strong>. Este curso foi estruturado para edificar, alinhar e capacitar servos na casa de Deus com reverência, caráter, comunhão e fidelidade às Escrituras.
       </p>
       <p class="diretor">
-        Pastor Gilberto Moreira - CGADB 65.099
+        Direção Geral: Pastor Gilberto Moreira - CGADB 65.099
         </p>
 
       
@@ -482,8 +482,8 @@
 
         <div class="grupo-campo">
           <label class="rotulo" for="inputNumeroPastor">WhatsApp do Pastor</label>
-          <input type="tel" id="inputNumeroPastor" value="66 8433-2781" />
-          <div class="dica-numero">Padrão do Pastor: 66 8433-2781.</div>
+          <input type="tel" id="inputNumeroPastor" value="66 8466-6186" />
+          <div class="dica-numero">Padrão da Coordenação: 66 8433-2781.</div>
         </div>
 
         <div class="botoes-chamada">
@@ -543,7 +543,7 @@
   </footer>
 
   <script>
-    const NUMERO_PASTOR_PADRAO = "66 8433-2781";
+    const NUMERO_COORDENACAO_PADRAO = "66 8466-6186";
 
     const modulos = [
       {
@@ -698,8 +698,8 @@
       const ultimoNome = localStorage.getItem("avance_nome_obreiro");
       inputNome.value = ultimoNome ? ultimoNome : "";
 
-      const pastorSalvo = localStorage.getItem("avance_numero_pastor");
-      inputNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_PASTOR_PADRAO;
+      const pastorSalvo = localStorage.getItem("avance_numero_coordenacao");
+      inputNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_COORDENACAO_PADRAO;
 
       formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
         r.checked = false;
@@ -733,12 +733,12 @@
 
       if (!fonePastorLimpo) {
         avisoChamada.className = "aviso-modal erro";
-        avisoChamada.textContent = "Informe um número válido para o Pastor.";
+        avisoChamada.textContent = "Informe um número válido para a Coordenação .";
         return;
       }
 
       localStorage.setItem("avance_nome_obreiro", nomeLimpo);
-      localStorage.setItem("avance_numero_pastor", inputNumeroPastor.value.trim());
+      localStorage.setItem("avance_numero_coordenacao", inputrotuloCoordenacao.value.trim());
 
       const registro = {
         numeroModulo: moduloAtual.numero,
@@ -818,7 +818,7 @@
     function abrirHistorico(filtroInicial) {
       filtroModuloHistorico.value = filtroInicial || "TODOS";
 
-      const perfilSalvo = localStorage.getItem("avance_perfil_historico") || "pastor";
+      const perfilSalvo = localStorage.getItem("avance_perfil_historico") || "coordenacao";
       selectPerfilDestino.value = perfilSalvo;
 
       const outroSalvo = localStorage.getItem("avance_outro_numero_historico") || "";
@@ -851,8 +851,8 @@
       let destinoDigits = "";
       localStorage.setItem("avance_perfil_historico", selectPerfilDestino.value);
 
-      if (selectPerfilDestino.value === "pastor") {
-        destinoDigits = formatarTelefoneWhatsApp(NUMERO_PASTOR_PADRAO);
+      if (selectPerfilDestino.valuenumerocoordenacao") {
+        destinoDigits = formatarTelefoneWhatsApp(NUMERO_COORDENACAO_PADRAO);
       } else {
         localStorage.setItem("avance_outro_numero_historico", inputOutroNumero.value.trim());
         destinoDigits = formatarTelefoneWhatsApp(inputOutroNumero.value);
