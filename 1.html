@@ -482,8 +482,8 @@
 
         <div class="grupo-campo">
           <label class="rotulo" for="inputNumeroPastor">WhatsApp do Pastor</label>
-          <input type="tel" id="inputNumeroPastor" value="66 8466-6186" />
-          <div class="dica-numero">Padrão da Coordenação: 66 8433-2781.</div>
+          <input type="tel" id="inputNumeroCoordenacao" value="66 8466-6186" />
+          <div class="dica-numero">Padrão da Coordenação: 66 846-6186.</div>
         </div>
 
         <div class="botoes-chamada">
@@ -698,8 +698,8 @@
       const ultimoNome = localStorage.getItem("avance_nome_obreiro");
       inputNome.value = ultimoNome ? ultimoNome : "";
 
-      const pastorSalvo = localStorage.getItem("avance_numero_coordenacao");
-      inputNumeroPastor.value = pastorSalvo ? pastorSalvo : NUMERO_COORDENACAO_PADRAO;
+      const coordenacaoSalvo = localStorage.getItem("avance_numero_coordenacao");
+      inputNumeroCoordenacao.value = coordenacaoSalvo ? coordenacaoSalvo : NUMERO_COORDENACAO_PADRAO;
 
       formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
         r.checked = false;
@@ -723,7 +723,7 @@
 
       const marcada = formChamada.querySelector('input[name="presenca"]:checked');
       const nomeLimpo = inputNome.value.trim();
-      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroPastor.value);
+      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroCoordenacao.value);
 
       if (!inputData.value || !nomeLimpo || !marcada) {
         avisoChamada.className = "aviso-modal erro";
@@ -760,7 +760,7 @@
         "*Módulo:* " + registro.modulo + "\n" +
         "*Presente:* " + registro.presenca;
 
-      const urlWa = "https://wa.me/" + fonePastorLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
+      const urlWa = "https://wa.me/" + foneCoordenacaoLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
       const destino = moduloAtual.arquivo;
 
       avisoChamada.className = "aviso-modal ok";
