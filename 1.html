@@ -106,19 +106,6 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-    .btn-historico-geral {
-      background-color: #ffffff;
-      color: #07285c;
-      border: 2px solid #07285c;
-      border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-historico-geral:hover {
-      background-color: #eaf1fb;
-    }
     .grade-topicos {
       display: grid;
       grid-template-columns: 1fr;
@@ -185,10 +172,8 @@
     }
     .rodape-card {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: flex-start;
       padding-top: 10px;
       border-top: 1px solid #e2e8f0;
     }
@@ -203,205 +188,10 @@
       font-weight: 700;
       padding: 8px 14px;
       border-radius: 6px;
-      border: none;
-      cursor: pointer;
     }
     .btn-abrir-aula:hover {
       background-color: #0d3d7d;
     }
-    .btn-hist-modulo {
-      background-color: #f8fafc;
-      color: #07285c;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-hist-modulo:hover {
-      background-color: #eaf1fb;
-    }
-
-    /* Modais */
-    .modal-fundo {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: rgba(6, 22, 46, 0.72);
-      z-index: 2000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-fundo.aberto {
-      display: flex;
-    }
-    .modal-janela {
-      background-color: #ffffff;
-      color: #132238;
-      width: 100%;
-      max-width: 480px;
-      border-radius: 10px;
-      border-top: 5px solid #d49b1a;
-      padding: 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .modal-cabecalho {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .modal-cabecalho h2 {
-      font-size: 18px;
-      color: #07285c;
-      font-weight: 800;
-    }
-    .btn-x {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background-color: #f8fafc;
-      color: #0f172a;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .grupo-campo {
-      margin-bottom: 14px;
-    }
-    .grupo-campo label.rotulo,
-    .grupo-campo span.rotulo {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #07285c;
-      margin-bottom: 5px;
-    }
-    .grupo-campo input[type="date"],
-    .grupo-campo input[type="text"],
-    .grupo-campo input[type="tel"],
-    .grupo-campo select {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 14px;
-      border: 1px solid #94a3b8;
-      border-radius: 6px;
-      background-color: #ffffff;
-      color: #132238;
-    }
-    .grupo-campo input[readonly] {
-      background-color: #f1f5f9;
-      font-weight: 700;
-      color: #07285c;
-    }
-    .lista-presenca {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 4px;
-    }
-    .item-presenca {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .botoes-chamada {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .btn-confirmar {
-      flex: 1;
-      min-width: 170px;
-      background-color: #07285c;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-confirmar:hover {
-      background-color: #0d3d7d;
-    }
-    .btn-whatsapp {
-      flex: 1;
-      min-width: 170px;
-      background-color: #15803d;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-whatsapp:hover {
-      background-color: #166534;
-    }
-    .btn-cancelar {
-      background-color: #ffffff;
-      color: #07285c;
-      border: 1px solid #07285c;
-      border-radius: 6px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .aviso-modal {
-      margin-top: 12px;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      display: none;
-    }
-    .aviso-modal.ok {
-      display: block;
-      background-color: #dcfce7;
-      color: #14532d;
-      border: 1px solid #86efac;
-    }
-    .aviso-modal.erro {
-      display: block;
-      background-color: #fee2e2;
-      color: #7f1d1d;
-      border: 1px solid #fca5a5;
-    }
-    .lista-registros {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 12px 0;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .item-registro {
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 13px;
-      background-color: #f8fafc;
-    }
-    .dica-numero {
-      font-size: 12px;
-      color: #475569;
-      margin-top: 4px;
-    }
-
     footer.rodape-principal {
       background-color: #07285c;
       color: #ffffff;
@@ -427,7 +217,6 @@
       <p class="diretor">
         Direção Geral: Pastor Gilberto Moreira - CGADB 65.099
       </p>
-
       <div class="aviso-carga">
         <strong>Carga Horária Total: 16 horas</strong> — divididas em <strong>8 tópicos de 2 horas cada</strong>. Os dias de realização das aulas serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
       </div>
@@ -437,470 +226,125 @@
   <main>
     <div class="barra-topo-grade">
       <h2 class="titulo-secao">Grade dos 8 Tópicos do Curso</h2>
-      <button type="button" id="btnAbrirHistoricoGeral" class="btn-historico-geral">
-        Histórico e Envio WhatsApp
-      </button>
     </div>
-    <div id="gradeTopicos" class="grade-topicos"></div>
-  </main>
 
-  <!-- Modal de Chamada -->
-  <div id="modalChamada" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
-    <div class="modal-janela">
-      <div class="modal-cabecalho">
-        <h2 id="tituloModal">Chamada de Início de Aula</h2>
-        <button type="button" id="fecharModal" class="btn-x" aria-label="Fechar">✕</button>
-      </div>
-
-      <form id="formChamada">
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputData">Data</label>
-          <input type="date" id="inputData" name="data" required />
-        </div>
-
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputNome">Nome</label>
-          <input type="text" id="inputNome" name="nome" placeholder="Nome completo" required />
-        </div>
-
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputModulo">Número e Nome do Módulo</label>
-          <input type="text" id="inputModulo" name="modulo" readonly />
-        </div>
-
-        <div class="grupo-campo">
-          <span class="rotulo">Presente</span>
-          <div class="lista-presenca">
-            <label class="item-presenca">
-              <input type="radio" name="presenca" value="Sim" required />
-              <span>Sim ( )</span>
-            </label>
-            <label class="item-presenca">
-              <input type="radio" name="presenca" value="Não" />
-              <span>Não ( )</span>
-            </label>
-            <label class="item-presenca">
-              <input type="radio" name="presenca" value="Justificado" />
-              <span>Justificado ( )</span>
-            </label>
+    <div id="gradeTopicos" class="grade-topicos">
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 1</span>
+            <span class="badge-horas">2 horas</span>
           </div>
+          <a class="link-topico" href="2.html">1. Chamado, Vocação e o Coração do Obreiro</a>
+          <p class="descricao-topico">Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto.</p>
         </div>
-
-        <div class="grupo-campo">
-          <label class="rotulo" for="inputNumeroDestinoChamada">WhatsApp de Destino (digite o número)</label>
-          <input type="tel" id="inputNumeroDestinoChamada" placeholder="Ex.: 66 99999-9999" required />
-          <div class="dica-numero">Sem número fixo no código: o número digitado fica salvo apenas neste aparelho.</div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="2.html">Abrir Aula</a>
         </div>
+      </article>
 
-        <div class="botoes-chamada">
-          <button type="submit" class="btn-confirmar">Confirmar e Abrir Aula</button>
-          <button type="button" id="cancelarModal" class="btn-cancelar">Cancelar</button>
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 2</span>
+            <span class="badge-horas">2 horas</span>
+          </div>
+          <a class="link-topico" href="3.html">2. Caráter Cristão, Integridade e Vida Devocional</a>
+          <p class="descricao-topico">Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes.</p>
         </div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="3.html">Abrir Aula</a>
+        </div>
+      </article>
 
-        <div id="avisoChamada" class="aviso-modal"></div>
-      </form>
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 3</span>
+            <span class="badge-horas">2 horas</span>
+          </div>
+          <a class="link-topico" href="4.html">3. Fidelidade às Escrituras e Manuseio Correto da Palavra</a>
+          <p class="descricao-topico">Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral.</p>
+        </div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="4.html">Abrir Aula</a>
+        </div>
+      </article>
+
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 4</span>
+            <span class="badge-horas">2 horas</span>
+          </div>
+          <a class="link-topico" href="5.html">4. Ética Ministerial, Confidencialidade e Limites Saudáveis</a>
+          <p class="descricao-topico">Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão.</p>
+        </div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="5.html">Abrir Aula</a>
+        </div>
+      </article>
+
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 5</span>
+            <span class="badge-horas">2 horas</span>
+          </div>
+          <a class="link-topico" href="6.html">5. Prática Ministerial: Cooperador, Diácono e Presbítero</a>
+          <p class="descricao-topico">Funções na igreja local, disciplina, maturidade sem melindres e preparo do presbítero.</p>
+        </div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="6.html">Abrir Aula</a>
+        </div>
+      </article>
+
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 6</span>
+            <span class="badge-horas">2 horas</span>
+          </div>
+          <a class="link-topico" href="7.html">6. Submissão, Unidade, Comunhão e Trabalho em Equipe</a>
+          <p class="descricao-topico">Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios.</p>
+        </div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="7.html">Abrir Aula</a>
+        </div>
+      </article>
+
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 7</span>
+            <span class="badge-horas">2 horas</span>
+          </div>
+          <a class="link-topico" href="8.html">7. Acolhimento, Cuidado Pastoral e Serviço Prático</a>
+          <p class="descricao-topico">Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples.</p>
+        </div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="8.html">Abrir Aula</a>
+        </div>
+      </article>
+
+      <article class="card-topico">
+        <div>
+          <div class="card-meta">
+            <span class="badge-aula">Tópico 8</span>
+            <span class="badge-horas">2 horas</span>
+          </div>
+          <a class="link-topico" href="9.html">8. Visão de Avanço, Perseverança e Frutificação</a>
+          <p class="descricao-topico">Crescimento em maturidade e constância, superação de provas e formação de novos servos.</p>
+        </div>
+        <div class="rodape-card">
+          <a class="btn-abrir-aula" href="9.html">Abrir Aula</a>
+        </div>
+      </article>
     </div>
-  </div>
-
-  <!-- Modal de Histórico e Envio Manual -->
-  <div id="modalHistorico" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloHistorico">
-    <div class="modal-janela">
-      <div class="modal-cabecalho">
-        <h2 id="tituloHistorico">Histórico de Chamadas</h2>
-        <button type="button" id="fecharHistorico" class="btn-x" aria-label="Fechar">✕</button>
-      </div>
-
-      <div class="grupo-campo">
-        <label class="rotulo" for="filtroModuloHistorico">Aula / Módulo do Histórico</label>
-        <select id="filtroModuloHistorico">
-          <option value="TODOS">Todas as aulas (1 a 8)</option>
-        </select>
-      </div>
-
-      <div class="grupo-campo">
-        <label class="rotulo" for="inputNumeroDestinoHistorico">WhatsApp de Destino do Histórico</label>
-        <input type="tel" id="inputNumeroDestinoHistorico" placeholder="Ex.: 66 99999-9999" required />
-        <div class="dica-numero">Digite o número do pastor, coordenação ou secretaria deste grupo. Fica salvo no aparelho.</div>
-      </div>
-
-      <div id="listaRegistrosHistorico" class="lista-registros"></div>
-
-      <div class="botoes-chamada">
-        <button type="button" id="btnEnviarHistoricoWhatsApp" class="btn-whatsapp">
-          Enviar Histórico no WhatsApp
-        </button>
-        <button type="button" id="fecharHistoricoRodape" class="btn-cancelar">Fechar</button>
-      </div>
-
-      <div id="avisoHistorico" class="aviso-modal"></div>
-    </div>
-  </div>
+  </main>
 
   <footer class="rodape-principal">
     Gilberto Moreira - Itanhangá-MT - Brasil
   </footer>
-
-  <script>
-    const modulos = [
-      {
-        numero: 1,
-        arquivo: "2.html",
-        titulo: "Chamado, Vocação e o Coração do Obreiro",
-        resumo: "Diferença entre função ou cargo e chamado real, motivações do serviço e o chamado oculto."
-      },
-      {
-        numero: 2,
-        arquivo: "3.html",
-        titulo: "Caráter Cristão, Integridade e Vida Devocional",
-        resumo: "Caráter como alicerce, disciplinas espirituais e coerência na família, trabalho e redes."
-      },
-      {
-        numero: 3,
-        arquivo: "4.html",
-        titulo: "Fidelidade às Escrituras e Manuseio Correto da Palavra",
-        resumo: "Interpretação bíblica fiel ao contexto, doutrina sã, didática, dicção e cuidado contra assédio moral."
-      },
-      {
-        numero: 4,
-        arquivo: "5.html",
-        titulo: "Ética Ministerial, Confidencialidade e Limites Saudáveis",
-        resumo: "Sigilo pastoral, limites relacionais, financeiros e emocionais, e combate à fofoca ou divisão."
-      },
-      {
-        numero: 5,
-        arquivo: "6.html",
-        titulo: "Prática Ministerial: Cooperador, Diácono e Presbítero",
-        resumo: "Funções na igreja local, disciplina, maturidade sem melindres e preparo do presbítero."
-      },
-      {
-        numero: 6,
-        arquivo: "7.html",
-        titulo: "Submissão, Unidade, Comunhão e Trabalho em Equipe",
-        resumo: "Comunhão genuína, respeito à hierarquia, retorno franco e cooperação entre ministérios."
-      },
-      {
-        numero: 7,
-        arquivo: "8.html",
-        titulo: "Acolhimento, Cuidado Pastoral e Serviço Prático",
-        resumo: "Recepção de visitantes e novos convertidos, acompanhamento pastoral e zelo nas tarefas simples."
-      },
-      {
-        numero: 8,
-        arquivo: "9.html",
-        titulo: "Visão de Avanço, Perseverança e Frutificação",
-        resumo: "Crescimento em maturidade e constância, superação de provas e formação de novos servos."
-      }
-    ];
-
-    const gradeEl = document.getElementById("gradeTopicos");
-    const modalEl = document.getElementById("modalChamada");
-    const fecharModalBtn = document.getElementById("fecharModal");
-    const cancelarModalBtn = document.getElementById("cancelarModal");
-    const formChamada = document.getElementById("formChamada");
-    const inputData = document.getElementById("inputData");
-    const inputNome = document.getElementById("inputNome");
-    const inputModulo = document.getElementById("inputModulo");
-    const inputNumeroDestinoChamada = document.getElementById("inputNumeroDestinoChamada");
-    const avisoChamada = document.getElementById("avisoChamada");
-
-    const modalHistorico = document.getElementById("modalHistorico");
-    const btnAbrirHistoricoGeral = document.getElementById("btnAbrirHistoricoGeral");
-    const fecharHistoricoBtn = document.getElementById("fecharHistorico");
-    const fecharHistoricoRodapeBtn = document.getElementById("fecharHistoricoRodape");
-    const filtroModuloHistorico = document.getElementById("filtroModuloHistorico");
-    const inputNumeroDestinoHistorico = document.getElementById("inputNumeroDestinoHistorico");
-    const listaRegistrosHistorico = document.getElementById("listaRegistrosHistorico");
-    const btnEnviarHistoricoWhatsApp = document.getElementById("btnEnviarHistoricoWhatsApp");
-    const avisoHistorico = document.getElementById("avisoHistorico");
-
-    let moduloAtual = null;
-
-    function formatarTelefoneWhatsApp(valor) {
-      let digitos = (valor || "").replace(/\D/g, "");
-      if (!digitos) return "";
-      if (digitos.length <= 11 && !digitos.startsWith("55")) {
-        digitos = "55" + digitos;
-      }
-      return digitos;
-    }
-
-    function formatarDataBR(isoData) {
-      if (!isoData || !isoData.includes("-")) return isoData;
-      const partes = isoData.split("-");
-      return partes[2] + "/" + partes[1] + "/" + partes[0];
-    }
-
-    function obterChamadas() {
-      return JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
-    }
-
-    function obterNumeroSalvo() {
-      return (
-        localStorage.getItem("avance_numero_destino_padrao") ||
-        localStorage.getItem("avance_numero_coordenacao") ||
-        localStorage.getItem("avance_numero_pastor") ||
-        ""
-      );
-    }
-
-    function salvarNumeroPadrao(valorLimpo) {
-      if (!valorLimpo) return;
-      localStorage.setItem("avance_numero_destino_padrao", valorLimpo);
-    }
-
-    function popularFiltroModulos() {
-      modulos.forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = String(m.numero);
-        opt.textContent = "Aula " + m.numero + " — " + m.titulo;
-        filtroModuloHistorico.appendChild(opt);
-      });
-    }
-
-    function montarGrade() {
-      modulos.forEach((mod) => {
-        const card = document.createElement("article");
-        card.className = "card-topico";
-
-        card.innerHTML =
-          "<div>" +
-            '<div class="card-meta">' +
-              '<span class="badge-aula">Tópico ' + mod.numero + "</span>" +
-              '<span class="badge-horas">2 horas</span>' +
-            "</div>" +
-            '<a class="link-topico" href="' + mod.arquivo + '" data-aula="' + mod.numero + '">' +
-              mod.numero + ". " + mod.titulo +
-            "</a>" +
-            '<p class="descricao-topico">' + mod.resumo + "</p>" +
-          "</div>" +
-          '<div class="rodape-card">' +
-            '<a class="btn-abrir-aula" href="' + mod.arquivo + '" data-aula="' + mod.numero + '">Iniciar Aula</a>' +
-            '<button type="button" class="btn-hist-modulo" data-hist="' + mod.numero + '">Histórico da Aula</button>' +
-          "</div>";
-
-        card.querySelectorAll("a[data-aula]").forEach((gatilho) => {
-          gatilho.addEventListener("click", (e) => {
-            e.preventDefault();
-            abrirChamada(mod);
-          });
-        });
-
-        card.querySelector("button[data-hist]").addEventListener("click", () => {
-          abrirHistorico(String(mod.numero));
-        });
-
-        gradeEl.appendChild(card);
-      });
-    }
-
-    function abrirChamada(mod) {
-      moduloAtual = mod;
-      inputModulo.value = "Módulo " + mod.numero + " — " + mod.titulo;
-
-      const hoje = new Date();
-      const yyyy = hoje.getFullYear();
-      const mm = String(hoje.getMonth() + 1).padStart(2, "0");
-      const dd = String(hoje.getDate()).padStart(2, "0");
-      inputData.value = yyyy + "-" + mm + "-" + dd;
-
-      const ultimoNome = localStorage.getItem("avance_nome_obreiro");
-      inputNome.value = ultimoNome ? ultimoNome : "";
-
-      inputNumeroDestinoChamada.value = obterNumeroSalvo();
-
-      formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
-        r.checked = false;
-      });
-
-      avisoChamada.className = "aviso-modal";
-      avisoChamada.textContent = "";
-
-      modalEl.classList.add("aberto");
-      inputNome.focus();
-    }
-
-    function fecharChamada() {
-      modalEl.classList.remove("aberto");
-      moduloAtual = null;
-    }
-
-    formChamada.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!moduloAtual) return;
-
-      const marcada = formChamada.querySelector('input[name="presenca"]:checked');
-      const nomeLimpo = inputNome.value.trim();
-      const numeroDigitado = inputNumeroDestinoChamada.value.trim();
-      const foneDestinoLimpo = formatarTelefoneWhatsApp(numeroDigitado);
-
-      if (!inputData.value || !nomeLimpo || !marcada) {
-        avisoChamada.className = "aviso-modal erro";
-        avisoChamada.textContent = "Preencha Data, Nome e marque Sim, Não ou Justificado.";
-        return;
-      }
-
-      if (!foneDestinoLimpo) {
-        avisoChamada.className = "aviso-modal erro";
-        avisoChamada.textContent = "Digite um número de WhatsApp válido (com DDD).";
-        return;
-      }
-
-      localStorage.setItem("avance_nome_obreiro", nomeLimpo);
-      salvarNumeroPadrao(numeroDigitado);
-
-      const registro = {
-        numeroModulo: moduloAtual.numero,
-        data: inputData.value,
-        nome: nomeLimpo,
-        modulo: inputModulo.value,
-        presenca: marcada.value,
-        horaRegistro: new Date().toISOString()
-      };
-
-      const lista = obterChamadas();
-      lista.push(registro);
-      localStorage.setItem("avance_lista_chamadas", JSON.stringify(lista));
-
-      const textoWhatsApp =
-        "*CHAMADA — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
-        "*Data:* " + formatarDataBR(registro.data) + "\n" +
-        "*Nome:* " + registro.nome + "\n" +
-        "*Módulo:* " + registro.modulo + "\n" +
-        "*Presente:* " + registro.presenca;
-
-      const urlWa = "https://wa.me/" + foneDestinoLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
-      const destino = moduloAtual.arquivo;
-
-      avisoChamada.className = "aviso-modal ok";
-      avisoChamada.textContent = "Chamada registrada. Abrindo " + destino + "...";
-
-      window.open(urlWa, "_blank", "noopener");
-      setTimeout(() => {
-        window.location.href = destino;
-      }, 450);
-    });
-
-    function renderizarListaHistorico() {
-      const filtro = filtroModuloHistorico.value;
-      const todas = obterChamadas();
-      const filtradas =
-        filtro === "TODOS"
-          ? todas
-          : todas.filter((item) => String(item.numeroModulo) === String(filtro));
-
-      listaRegistrosHistorico.innerHTML = "";
-      avisoHistorico.className = "aviso-modal";
-      avisoHistorico.textContent = "";
-
-      if (filtradas.length === 0) {
-        listaRegistrosHistorico.innerHTML =
-          '<div class="item-registro">Nenhuma chamada registrada para esta aula.</div>';
-        return;
-      }
-
-      filtradas.forEach((item, idx) => {
-        const div = document.createElement("div");
-        div.className = "item-registro";
-        div.textContent =
-          (idx + 1) +
-          ". [" +
-          formatarDataBR(item.data) +
-          "] " +
-          item.nome +
-          " — " +
-          item.modulo +
-          " | Presente: " +
-          item.presenca;
-        listaRegistrosHistorico.appendChild(div);
-      });
-    }
-
-    function abrirHistorico(filtroInicial) {
-      filtroModuloHistorico.value = filtroInicial || "TODOS";
-      inputNumeroDestinoHistorico.value = obterNumeroSalvo();
-      renderizarListaHistorico();
-      modalHistorico.classList.add("aberto");
-    }
-
-    function fecharHistorico() {
-      modalHistorico.classList.remove("aberto");
-    }
-
-    btnEnviarHistoricoWhatsApp.addEventListener("click", () => {
-      const filtro = filtroModuloHistorico.value;
-      const todas = obterChamadas();
-      const filtradas =
-        filtro === "TODOS"
-          ? todas
-          : todas.filter((item) => String(item.numeroModulo) === String(filtro));
-
-      if (filtradas.length === 0) {
-        avisoHistorico.className = "aviso-modal erro";
-        avisoHistorico.textContent = "Não há registros de chamada para enviar nesta aula.";
-        return;
-      }
-
-      const numeroDigitado = inputNumeroDestinoHistorico.value.trim();
-      const destinoDigits = formatarTelefoneWhatsApp(numeroDigitado);
-      if (!destinoDigits) {
-        avisoHistorico.className = "aviso-modal erro";
-        avisoHistorico.textContent = "Digite o número de WhatsApp de destino (com DDD).";
-        return;
-      }
-
-      salvarNumeroPadrao(numeroDigitado);
-
-      const tituloFiltro =
-        filtro === "TODOS"
-          ? "Todas as Aulas (1 a 8)"
-          : filtroModuloHistorico.options[filtroModuloHistorico.selectedIndex].text;
-
-      const linhas = filtradas.map(
-        (r, i) =>
-          (i + 1) +
-          ". *" +
-          r.nome +
-          "* — Data: " +
-          formatarDataBR(r.data) +
-          " — Presente: *" +
-          r.presenca +
-          "*" +
-          (filtro === "TODOS" ? " (" + r.modulo + ")" : "")
-      );
-
-      const mensagemHistorico =
-        "*HISTÓRICO DE CHAMADAS — CAPACITAÇÃO DE OBREIROS (AVANCE)*\n" +
-        "*Seleção:* " +
-        tituloFiltro +
-        "\n" +
-        "*Total de registros:* " +
-        filtradas.length +
-        "\n\n" +
-        linhas.join("\n");
-
-      const url = "https://wa.me/" + destinoDigits + "?text=" + encodeURIComponent(mensagemHistorico);
-      avisoHistorico.className = "aviso-modal ok";
-      avisoHistorico.textContent = "Histórico preparado no WhatsApp.";
-      window.open(url, "_blank", "noopener");
-    });
-
-    fecharModalBtn.addEventListener("click", fecharChamada);
-    cancelarModalBtn.addEventListener("click", fecharChamada);
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) fecharChamada();
-    });
-
-    btnAbrirHistoricoGeral.addEventListener("click", () => abrirHistorico("TODOS"));
-    fecharHistoricoBtn.addEventListener("click", fecharHistorico);
-    fecharHistoricoRodapeBtn.addEventListener("click", fecharHistorico);
-    modalHistorico.addEventListener("click", (e) => {
-      if (e.target === modalHistorico) fecharHistorico();
-    });
-
-    filtroModuloHistorico.addEventListener("change", renderizarListaHistorico);
-
-    popularFiltroModulos();
-    montarGrade();
-  </script>
 </body>
 </html>
