@@ -62,6 +62,12 @@
     .boas-vindas {
       font-size: 15px;
       color: #eef4fc;
+      margin-bottom: 10px;
+    }
+    .diretor {
+      font-size: 14px;
+      color: #f0be3c;
+      font-weight: 700;
       margin-bottom: 16px;
     }
     .aviso-carga {
@@ -270,7 +276,8 @@
     .grupo-campo {
       margin-bottom: 14px;
     }
-    .grupo-campo label.rotulo {
+    .grupo-campo label.rotulo,
+    .grupo-campo span.rotulo {
       display: block;
       font-size: 13px;
       font-weight: 700;
@@ -419,9 +426,8 @@
       </p>
       <p class="diretor">
         Direção Geral: Pastor Gilberto Moreira - CGADB 65.099
-        </p>
+      </p>
 
-      
       <div class="aviso-carga">
         <strong>Carga Horária Total: 16 horas</strong> — divididas em <strong>8 tópicos de 2 horas cada</strong>. Os dias de realização das aulas serão determinados pelo <strong>Pastor</strong> e/ou <strong>Superintendente Local</strong>.
       </div>
@@ -481,9 +487,9 @@
         </div>
 
         <div class="grupo-campo">
-          <label class="rotulo" for="inputNumeroPastor">WhatsApp do Pastor</label>
-          <input type="tel" id="inputNumeroCoordenacao" value="66 8466-6186" />
-          <div class="dica-numero">Padrão da Coordenação: 66 846-6186.</div>
+          <label class="rotulo" for="inputNumeroDestinoChamada">WhatsApp de Destino (digite o número)</label>
+          <input type="tel" id="inputNumeroDestinoChamada" placeholder="Ex.: 66 99999-9999" required />
+          <div class="dica-numero">Sem número fixo no código: o número digitado fica salvo apenas neste aparelho.</div>
         </div>
 
         <div class="botoes-chamada">
@@ -496,7 +502,7 @@
     </div>
   </div>
 
-  <!-- Modal de Histórico e Envio para Outro Número -->
+  <!-- Modal de Histórico e Envio Manual -->
   <div id="modalHistorico" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="tituloHistorico">
     <div class="modal-janela">
       <div class="modal-cabecalho">
@@ -512,17 +518,9 @@
       </div>
 
       <div class="grupo-campo">
-        <label class="rotulo" for="selectPerfilDestino">Destinatário do Histórico</label>
-        <select id="selectPerfilDestino">
-          <option value="pastor">Pastor (66 8433-2781)</option>
-          <option value="outro">Outro número (Superintendente / Secretaria / Liderança)</option>
-        </select>
-      </div>
-
-      <div class="grupo-campo" id="campoOutroNumeroWrap" style="display: none;">
-        <label class="rotulo" for="inputOutroNumero">Número WhatsApp de Destino</label>
-        <input type="tel" id="inputOutroNumero" placeholder="Ex.: 66 99999-9999" />
-        <div class="dica-numero">Fica salvo no aparelho para os próximos envios do histórico.</div>
+        <label class="rotulo" for="inputNumeroDestinoHistorico">WhatsApp de Destino do Histórico</label>
+        <input type="tel" id="inputNumeroDestinoHistorico" placeholder="Ex.: 66 99999-9999" required />
+        <div class="dica-numero">Digite o número do pastor, coordenação ou secretaria deste grupo. Fica salvo no aparelho.</div>
       </div>
 
       <div id="listaRegistrosHistorico" class="lista-registros"></div>
@@ -543,8 +541,6 @@
   </footer>
 
   <script>
-    const NUMERO_COORDENACAO_PADRAO = "66 8466-6186";
-
     const modulos = [
       {
         numero: 1,
@@ -573,8 +569,8 @@
       {
         numero: 5,
         arquivo: "6.html",
-        titulo: "Prática Ministerial: Cooperador, Diácono e Presbítero ",
-        resumo: "Funções na igreja local, disciplina, maturidade sem melindres e preparo do presbítero. "
+        titulo: "Prática Ministerial: Cooperador, Diácono e Presbítero",
+        resumo: "Funções na igreja local, disciplina, maturidade sem melindres e preparo do presbítero."
       },
       {
         numero: 6,
@@ -604,7 +600,7 @@
     const inputData = document.getElementById("inputData");
     const inputNome = document.getElementById("inputNome");
     const inputModulo = document.getElementById("inputModulo");
-    const inputNumeroPastor = document.getElementById("inputNumeroPastor");
+    const inputNumeroDestinoChamada = document.getElementById("inputNumeroDestinoChamada");
     const avisoChamada = document.getElementById("avisoChamada");
 
     const modalHistorico = document.getElementById("modalHistorico");
@@ -612,9 +608,7 @@
     const fecharHistoricoBtn = document.getElementById("fecharHistorico");
     const fecharHistoricoRodapeBtn = document.getElementById("fecharHistoricoRodape");
     const filtroModuloHistorico = document.getElementById("filtroModuloHistorico");
-    const selectPerfilDestino = document.getElementById("selectPerfilDestino");
-    const campoOutroNumeroWrap = document.getElementById("campoOutroNumeroWrap");
-    const inputOutroNumero = document.getElementById("inputOutroNumero");
+    const inputNumeroDestinoHistorico = document.getElementById("inputNumeroDestinoHistorico");
     const listaRegistrosHistorico = document.getElementById("listaRegistrosHistorico");
     const btnEnviarHistoricoWhatsApp = document.getElementById("btnEnviarHistoricoWhatsApp");
     const avisoHistorico = document.getElementById("avisoHistorico");
@@ -638,6 +632,20 @@
 
     function obterChamadas() {
       return JSON.parse(localStorage.getItem("avance_lista_chamadas") || "[]");
+    }
+
+    function obterNumeroSalvo() {
+      return (
+        localStorage.getItem("avance_numero_destino_padrao") ||
+        localStorage.getItem("avance_numero_coordenacao") ||
+        localStorage.getItem("avance_numero_pastor") ||
+        ""
+      );
+    }
+
+    function salvarNumeroPadrao(valorLimpo) {
+      if (!valorLimpo) return;
+      localStorage.setItem("avance_numero_destino_padrao", valorLimpo);
     }
 
     function popularFiltroModulos() {
@@ -698,8 +706,7 @@
       const ultimoNome = localStorage.getItem("avance_nome_obreiro");
       inputNome.value = ultimoNome ? ultimoNome : "";
 
-      const coordenacaoSalvo = localStorage.getItem("avance_numero_coordenacao");
-      inputNumeroCoordenacao.value = coordenacaoSalvo ? coordenacaoSalvo : NUMERO_COORDENACAO_PADRAO;
+      inputNumeroDestinoChamada.value = obterNumeroSalvo();
 
       formChamada.querySelectorAll('input[name="presenca"]').forEach((r) => {
         r.checked = false;
@@ -723,7 +730,8 @@
 
       const marcada = formChamada.querySelector('input[name="presenca"]:checked');
       const nomeLimpo = inputNome.value.trim();
-      const fonePastorLimpo = formatarTelefoneWhatsApp(inputNumeroCoordenacao.value);
+      const numeroDigitado = inputNumeroDestinoChamada.value.trim();
+      const foneDestinoLimpo = formatarTelefoneWhatsApp(numeroDigitado);
 
       if (!inputData.value || !nomeLimpo || !marcada) {
         avisoChamada.className = "aviso-modal erro";
@@ -731,14 +739,14 @@
         return;
       }
 
-      if (!fonePastorLimpo) {
+      if (!foneDestinoLimpo) {
         avisoChamada.className = "aviso-modal erro";
-        avisoChamada.textContent = "Informe um número válido para a Coordenação .";
+        avisoChamada.textContent = "Digite um número de WhatsApp válido (com DDD).";
         return;
       }
 
       localStorage.setItem("avance_nome_obreiro", nomeLimpo);
-      localStorage.setItem("avance_numero_coordenacao", inputrotuloCoordenacao.value.trim());
+      salvarNumeroPadrao(numeroDigitado);
 
       const registro = {
         numeroModulo: moduloAtual.numero,
@@ -760,7 +768,7 @@
         "*Módulo:* " + registro.modulo + "\n" +
         "*Presente:* " + registro.presenca;
 
-      const urlWa = "https://wa.me/" + foneCoordenacaoLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
+      const urlWa = "https://wa.me/" + foneDestinoLimpo + "?text=" + encodeURIComponent(textoWhatsApp);
       const destino = moduloAtual.arquivo;
 
       avisoChamada.className = "aviso-modal ok";
@@ -771,14 +779,6 @@
         window.location.href = destino;
       }, 450);
     });
-
-    function atualizarVisibilidadeOutroNumero() {
-      if (selectPerfilDestino.value === "outro") {
-        campoOutroNumeroWrap.style.display = "block";
-      } else {
-        campoOutroNumeroWrap.style.display = "none";
-      }
-    }
 
     function renderizarListaHistorico() {
       const filtro = filtroModuloHistorico.value;
@@ -817,16 +817,8 @@
 
     function abrirHistorico(filtroInicial) {
       filtroModuloHistorico.value = filtroInicial || "TODOS";
-
-      const perfilSalvo = localStorage.getItem("avance_perfil_historico") || "coordenacao";
-      selectPerfilDestino.value = perfilSalvo;
-
-      const outroSalvo = localStorage.getItem("avance_outro_numero_historico") || "";
-      inputOutroNumero.value = outroSalvo;
-
-      atualizarVisibilidadeOutroNumero();
+      inputNumeroDestinoHistorico.value = obterNumeroSalvo();
       renderizarListaHistorico();
-
       modalHistorico.classList.add("aberto");
     }
 
@@ -848,20 +840,15 @@
         return;
       }
 
-      let destinoDigits = "";
-      localStorage.setItem("avance_perfil_historico", selectPerfilDestino.value);
-
-      if (selectPerfilDestino.valuenumerocoordenacao") {
-        destinoDigits = formatarTelefoneWhatsApp(NUMERO_COORDENACAO_PADRAO);
-      } else {
-        localStorage.setItem("avance_outro_numero_historico", inputOutroNumero.value.trim());
-        destinoDigits = formatarTelefoneWhatsApp(inputOutroNumero.value);
-        if (!destinoDigits) {
-          avisoHistorico.className = "aviso-modal erro";
-          avisoHistorico.textContent = "Digite o número de WhatsApp do outro destinatário.";
-          return;
-        }
+      const numeroDigitado = inputNumeroDestinoHistorico.value.trim();
+      const destinoDigits = formatarTelefoneWhatsApp(numeroDigitado);
+      if (!destinoDigits) {
+        avisoHistorico.className = "aviso-modal erro";
+        avisoHistorico.textContent = "Digite o número de WhatsApp de destino (com DDD).";
+        return;
       }
+
+      salvarNumeroPadrao(numeroDigitado);
 
       const tituloFiltro =
         filtro === "TODOS"
@@ -911,7 +898,6 @@
     });
 
     filtroModuloHistorico.addEventListener("change", renderizarListaHistorico);
-    selectPerfilDestino.addEventListener("change", atualizarVisibilidadeOutroNumero);
 
     popularFiltroModulos();
     montarGrade();
